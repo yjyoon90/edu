@@ -761,7 +761,12 @@ function nameItems(){ const ch=[...childName];
   if(ch.length>1){ STROKES.name.push(ch.flatMap((c,i)=>HAND.syl(c).map(s=>s.map(([x,y])=>[x+100*i,y])))); it.push([childName,childName]); }
   return it; }
 // 숫자 낱말(하나~열, one~ten): 위에 숫자와 그 수만큼의 별, 아래에 낱말
-const countItems=a=>a.map(w=>[w,w,'⭐']);
+// 11부터는 구간 버튼으로 나눔: 1~10, 11~20, 10씩 세기(10~100)
+const countItems=(a,from,step,en)=>a.split(',').map((w,i)=>{ const n=from+i*step; return [w,en&&n>9?String(n):w,'⭐',n]; });
+const COUNT={
+  ko:[countItems('하나,둘,셋,넷,다섯,여섯,일곱,여덟,아홉,열',1,1), countItems('열하나,열둘,열셋,열넷,열다섯,열여섯,열일곱,열여덟,열아홉,스물',11,1), countItems('열,스물,서른,마흔,쉰,예순,일흔,여든,아흔,백',10,10)],
+  en:[countItems('one,two,three,four,five,six,seven,eight,nine,ten',1,1,true), countItems('eleven,twelve,thirteen,fourteen,fifteen,sixteen,seventeen,eighteen,nineteen,twenty',11,1,true), countItems('ten,twenty,thirty,forty,fifty,sixty,seventy,eighty,ninety,one hundred',10,10,true)] };
+const COUNT_PARTS=['1~10','11~20','10씩']; let countPart=0;
 const SETS = {
   ko_name:{ label:"내 이름", lang:"ko-KR", type:'stroke', skey:'name', useFont:false, hand:true, items:nameItems() },
   consonant:{ label:"자음", lang:"ko-KR", type:'stroke', skey:'consonant', useFont:false, hand:true,
@@ -770,12 +775,12 @@ const SETS = {
     items:[["ㅏ","아"],["ㅑ","야"],["ㅓ","어"],["ㅕ","여"],["ㅗ","오"],["ㅛ","요"],["ㅜ","우"],["ㅠ","유"],["ㅡ","으"],["ㅣ","이"]] },
   syllable:{ label:"가나다", lang:"ko-KR", type:'stroke', skey:'syllable', useFont:false, hand:true, items:SYL.map(s=>[s,s]) },
   ko_num:{ label:"숫자", lang:"ko-KR", type:'stroke', skey:'num0', useFont:false, hand:true, isNum:true, items:NUM_ITEMS_KO[0] },
-  ko_count:{ label:"하나 둘", lang:"ko-KR", type:'word', count:true, items:countItems([...NUM_KO.slice(0,9),'열']) },
+  ko_count:{ label:"하나 둘", lang:"ko-KR", type:'word', count:true, items:COUNT.ko[0] },
   ko_shape:{ label:"도형", lang:"ko-KR", type:'stroke', skey:'shape', useFont:false, hand:true, items:SHAPE_CH.map((c,i)=>[c,SHAPE_KO[i]]) },
   upper:{ label:"ABC", lang:"en-US", type:'stroke', skey:'upper', useFont:false, hand:true, items:"ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("").map(c=>[c,c]) },
   lower:{ label:"abc", lang:"en-US", type:'stroke', skey:'lower', useFont:false, hand:true, items:"abcdefghijklmnopqrstuvwxyz".split("").map(c=>[c,c.toUpperCase()]) },
   en_num:{ label:"123", lang:"en-US", type:'stroke', skey:'num0', useFont:false, hand:true, isNum:true, items:NUM_ITEMS_EN[0] },
-  en_count:{ label:"one two", lang:"en-US", type:'word', count:true, items:countItems([...NUM_EN.slice(0,9),'ten']) },
+  en_count:{ label:"one two", lang:"en-US", type:'word', count:true, items:COUNT.en[0] },
   en_shape:{ label:"도형", lang:"en-US", type:'stroke', skey:'shape', useFont:false, hand:true, items:SHAPE_CH.map((c,i)=>[c,SHAPE_EN[i]]) },
 
   ko_animals: wordSet("동물","ko-KR",[["강아지","🐶"],["고양이","🐱"],["토끼","🐰"],["곰","🐻"],["사자","🦁"],["코끼리","🐘"],["호랑이","🐯"],["원숭이","🐵"],["돼지","🐷"],["병아리","🐤"]]),
@@ -882,7 +887,7 @@ function renderGroups(){
   [['ko','한글'],['en','English']].forEach(([g,label])=>{
     const b=document.createElement('button');
     b.className='group'+(g===group?' on':''); b.textContent=label;
-    b.onclick=()=>{ if(playing||group===g)return; group=g;
+    b.onclick=()=>{ if(group===g)return; stopDemo(); group=g;
       mode = (recOnly&&tier&&TIERS[tier].rec[g]&&TIERS[tier].rec[g][0]) || Object.keys(SETS).find(k=>langOf(SETS[k])===g);
       idx=0; renderGroups(); buildTabs(); renderStrip(); drawGuide(); };
     groupsEl.appendChild(b);
@@ -905,7 +910,7 @@ function buildTabs(){
     prev=kind;
     const b=document.createElement('button');
     b.className='tab'+(set.type!=='stroke'?' word':'')+(key===mode?' on':''); b.textContent=set.label;
-    b.onclick=()=>{ if(playing)return; mode=key; idx=0;
+    b.onclick=()=>{ stopDemo(); mode=key; idx=0;
       if(set.type==='custom'){ buildTabs(); renderStrip(); openCustom(); } else { buildTabs(); renderStrip(); drawGuide(); } };
     tabsEl.appendChild(b);
   });
@@ -924,39 +929,41 @@ function applyDecade(){ const set=SETS[mode]; if(!set.isNum) return;
 }
 function renderDecades(){
   const set=SETS[mode];
-  if(!set || !set.isNum){ decadesEl.style.display='none'; decadesEl.innerHTML=''; return; }
+  if(!set || !(set.isNum||set.count)){ decadesEl.style.display='none'; decadesEl.innerHTML=''; return; }
   decadesEl.style.display='flex'; decadesEl.innerHTML='';
-  NUM_DECADES.forEach((lbl,d)=>{ const b=document.createElement('button');
-    b.className='dchip'+(d===numDecade?' on':''); b.textContent=lbl;
-    b.onclick=()=>{ if(playing)return; numDecade=d; idx=0; renderStrip(); drawGuide(); };
+  const cur=set.count?countPart:numDecade;
+  (set.count?COUNT_PARTS:NUM_DECADES).forEach((lbl,d)=>{ const b=document.createElement('button');
+    b.className='dchip'+(d===cur?' on':''); b.textContent=lbl;
+    b.onclick=()=>{ stopDemo(); if(set.count) countPart=d; else numDecade=d; idx=0; renderStrip(); drawGuide(); };
     decadesEl.appendChild(b); });
-  const on=decadesEl.children[numDecade]; if(on) on.scrollIntoView({behavior:'smooth',block:'nearest',inline:'center'});
+  const on=decadesEl.children[cur]; if(on) on.scrollIntoView({behavior:'smooth',block:'nearest',inline:'center'});
 }
 const strokeSvg=(S,h)=>`<svg height="${h}" width="${h}" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="10" stroke-linecap="round" stroke-linejoin="round">${S.map(s=>`<path d="M${s.map(p=>p[0].toFixed(1)+' '+p[1].toFixed(1)).join('L')}"/>`).join('')}</svg>`;
-// 숫자와 그 수만큼의 별을 그림 자리에 그림. 별은 한 줄에 다섯 개씩
+// 숫자와 그 수만큼의 별을 그림 자리에 그림. 별은 10까지는 한 줄에 다섯 개, 그 뒤로는 열 개씩
 function drawCount(r,n){
-  const H=r.height*0.4, W=r.width*0.9, per=Math.min(n,5), rows=Math.ceil(n/5), d=Math.min(H*0.86,W*0.27), gap=d*0.16;
+  const H=r.height*0.4, W=r.width*0.9, col=n>10?10:5, per=Math.min(n,col), rows=Math.ceil(n/col), d=Math.min(H*0.86,W*0.27), gap=d*0.16;
   const s=Math.min(d*0.62,(W-d-gap)/per,H*0.92/rows), x0=(r.width-d-gap-s*per)/2, y=r.height*0.05+H/2;
   ctx.save(); ctx.lineCap='round'; ctx.lineJoin='round'; ctx.strokeStyle=PAL.dot; ctx.lineWidth=d*0.1;
   numStrokes(String(n)).forEach(q=>{ ctx.beginPath(); q.forEach((p,i)=>{ const x=x0+p[0]/100*d, z=y-d/2+p[1]/100*d; i?ctx.lineTo(x,z):ctx.moveTo(x,z); }); ctx.stroke(); }); ctx.restore();
-  for(let i=0;i<n;i++) drawPic('⭐', x0+d+gap+s*(i%5+0.5), y+s*(Math.floor(i/5)-(rows-1)/2), s*0.88);
+  for(let i=0;i<n;i++) drawPic('⭐', x0+d+gap+s*(i%col+0.5), y+s*(Math.floor(i/col)-(rows-1)/2), s*0.88);
 }
 function renderStrip(){
   const set=SETS[mode];
   if(set.isNum) applyDecade();
+  if(set.count) set.items=COUNT[group][countPart];
   renderDecades();
   stripEl.innerHTML='';
   set.items.forEach((it,i)=>{ const b=document.createElement('button');
     b.className='pick'+(i===idx?' on':'');
     if(set.hand){ const n=mode==='ko_name'?[...it[0]].length:1, S=STROKES[set.skey][i]; b.setAttribute('aria-label',it[1]);
       b.innerHTML=`<svg height="34" width="${34*n}" viewBox="0 0 ${100*n} 100" fill="none" stroke="currentColor" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">${S.map(s=>`<path d="M${s.map(p=>p[0].toFixed(1)+' '+p[1].toFixed(1)).join('L')}"/>`).join('')}</svg>`; }
-    else if(set.count){ b.classList.add('count'); b.innerHTML=strokeSvg(numStrokes(String(i+1)),24)+'<span>'+it[0]+'</span>'; b.setAttribute('aria-label',(i+1)+' '+it[0]); }
+    else if(set.count){ b.classList.add('count'); b.innerHTML=strokeSvg(numStrokes(String(it[3])),24)+'<span>'+it[0]+'</span>'; b.setAttribute('aria-label',it[3]+' '+it[0]); }
     else if(set.type!=='stroke'){ b.innerHTML=picTag(it[2]); b.setAttribute('aria-label',it[0]); }
     else b.textContent=it[0];
-    b.onclick=()=>{ if(playing)return; idx=i; renderStrip(); drawGuide(); };
+    b.onclick=()=>{ stopDemo(); idx=i; renderStrip(); drawGuide(); };
     stripEl.appendChild(b); });
   if(mode==='ko_name'){ const b=document.createElement('button'); b.className='pick rename'; b.textContent='이름 바꾸기';
-    b.onclick=()=>{ if(!playing) openName(); }; stripEl.appendChild(b); }
+    b.onclick=()=>{ stopDemo(); openName(); }; stripEl.appendChild(b); }
   const on=stripEl.children[idx]; if(on) on.scrollIntoView({behavior:'smooth',block:'nearest',inline:'center'});
 }
 
@@ -1001,7 +1008,7 @@ function drawGuide(){
   if(wmEmoji) { const s=Math.min(r.width,r.height)*0.36; drawPic(wmEmoji, r.width-s*0.5-6, r.height-s*0.5-6, s, 0.09); }
   const set=SETS[mode];
   // 단계학습: 글자(획) 세트에서만. 글자가 바뀌면 단계 리셋 + 보기(획순 시범) 자동 재생
-  const key=group+':'+mode+':'+idx;
+  const key=group+':'+mode+':'+(set.isNum?numDecade:set.count?countPart:'')+':'+idx;
   if(key!==lastKey){
     lastKey=key; curStrokeIdx=0; failCnt=0; hinted=false;
     curStep = (stepOn() && set.type==='stroke') ? 0 : 1;
@@ -1123,7 +1130,7 @@ function drawWordGuide(r){ /* word sets: no step mode */
   ctx.textAlign='center'; ctx.textBaseline='middle';
   const wy = set.noEmoji ? 0.54 : 0.66;
   if(!set.noEmoji && !(set.type==='custom'&&wordHand())){
-    if(set.count) drawCount(r,idx+1); else drawPic(emoji, r.width/2, r.height*0.25, base*0.4);
+    if(set.count) drawCount(r,it[3]); else drawPic(emoji, r.width/2, r.height*0.25, base*0.4);
   }
   if(examMode) return;
   if(wordHand()){ ctx.save(); ctx.lineCap='round'; ctx.lineJoin='round'; ctx.strokeStyle=PAL.guide; ctx.lineWidth=side*guideW();
@@ -1309,23 +1316,26 @@ function endDraw(e){ if(!drawing) return; if(e&&e.pointerId!=null&&e.pointerId!=
 
 // ===== 획순 애니메이션 =====
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
-function animateOne(pts){ return new Promise(res=>{
+function animateOne(pts,run){ return new Promise(res=>{
   const P=pts.map(MG); const lens=[]; let total=0;
   for(let i=0;i<P.length-1;i++){ const d=Math.hypot(P[i+1].x-P[i].x,P[i+1].y-P[i].y); lens.push(d); total+=d; }
   if(total===0){ res(); return; }
   let dist=0, prev=P[0]; const speed=Math.max(5,total/40);
   ctx.lineCap='round'; ctx.lineJoin='round'; ctx.strokeStyle=PAL.demo; ctx.lineWidth=side*(hand()?guideW()*0.85:0.11*(gmap?0.8:1)*guideWF());
-  function frame(){ dist+=speed; let dd=dist,i=0;
+  function frame(){ if(run!==demoRun){ res(); return; } dist+=speed; let dd=dist,i=0;
     while(i<lens.length && dd>lens[i]){ dd-=lens[i]; i++; }
     let cur; if(i>=lens.length) cur=P[P.length-1];
     else { const a=P[i],b=P[i+1],f=dd/lens[i]; cur={x:a.x+(b.x-a.x)*f,y:a.y+(b.y-a.y)*f}; }
     ctx.beginPath(); ctx.moveTo(prev.x,prev.y); ctx.lineTo(cur.x,cur.y); ctx.stroke(); prev=cur;
     if(dist>=total){ res(); return; } requestAnimationFrame(frame); }
   requestAnimationFrame(frame); }); }
-async function playOrder(auto){ if(playing || SETS[mode].type!=='stroke') return; playing=true; drawGuide();
-  for(const s of curStrokes()){ await animateOne(s); await sleep(220); }
+// 시범을 멈춤. demoRun 이 바뀌면 재생 중이던 시범은 스스로 끝남
+let demoRun=0;
+function stopDemo(){ if(!playing) return; demoRun++; playing=false; hush(); lastKey=''; }
+async function playOrder(auto){ if(playing || SETS[mode].type!=='stroke') return; playing=true; drawGuide(); const run=++demoRun;
+  for(const s of curStrokes()){ await animateOne(s,run); if(run!==demoRun) return; await sleep(220); if(run!==demoRun) return; }
   if(!muted) speak();
-  await sleep(400);
+  await sleep(400); if(run!==demoRun) return;
   if(auto===true && stepOn() && curStep===0) curStep=1;
   playing=false; drawGuide(); }
 
@@ -1334,14 +1344,14 @@ function updateControls(){ const t=SETS[mode].type, word=(t!=='stroke');
   $('order').disabled=word||hideGuide(); $('play').disabled=word||(stepOn()&&curStep===2); }
 $('order').onclick=()=>{ if(SETS[mode].type!=='stroke'||hideGuide())return; showOrder=!showOrder; $('order').classList.toggle('on',showOrder); drawGuide(); };
 $('play').onclick=()=>playOrder(false);
-$('exam').onclick=()=>{ stepMode=!stepMode; $('exam').textContent=stepMode?'단계학습':'자유쓰기'; $('exam').classList.toggle('on',stepMode); lastKey=''; drawGuide(); };
-$('clear').onclick=()=>{ if(!playing) drawGuide(); };
+$('exam').onclick=()=>{ stopDemo(); stepMode=!stepMode; $('exam').textContent=stepMode?'단계학습':'자유쓰기'; $('exam').classList.toggle('on',stepMode); lastKey=''; drawGuide(); };
+$('clear').onclick=()=>{ if(playing){ const k=lastKey; stopDemo(); lastKey=k; if(curStep===0) curStep=1; } drawGuide(); };
 $('theme').onclick=()=>{ themeIdx=(themeIdx+1)%THEMES.length; applyTheme(); save(); };
 $('snd').onclick=()=>{ muted=!muted; $('snd').style.opacity=muted?0.35:1; $('snd').setAttribute('aria-pressed',String(muted)); if(!muted) blip(660,0.1,0.06); else hush(); };
 $('more').onclick=()=>{ const on=document.querySelector('.controls').classList.toggle('open'); $('more').setAttribute('aria-expanded',String(on)); $('more').textContent=on?'접기':'더보기'; };
 $('thick').oninput=e=>{ penWidth=+e.target.value; };
-$('prev').onclick=()=>{ if(playing)return; idx=(idx-1+SETS[mode].items.length)%SETS[mode].items.length; renderStrip(); drawGuide(); };
-$('next').onclick=()=>{ if(playing)return; idx=(idx+1)%SETS[mode].items.length; renderStrip(); drawGuide(); };
+$('prev').onclick=()=>{ stopDemo(); idx=(idx-1+SETS[mode].items.length)%SETS[mode].items.length; renderStrip(); drawGuide(); };
+$('next').onclick=()=>{ stopDemo(); idx=(idx+1)%SETS[mode].items.length; renderStrip(); drawGuide(); };
 
 function speak(){ sayAll([itemVoice()]); }
 $('sound').onclick=speak;
