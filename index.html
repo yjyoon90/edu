@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-<meta name="theme-color" content="#F2F4F8">
+<meta name="theme-color" content="#FFF9EC">
 <meta name="color-scheme" content="light dark">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -108,12 +108,13 @@
 </style>
 <style>
   :root{
-    --bg:#F2F4F8; --surface:#FFFFFF; --ink:#232B38; --muted:#69748A;
-    --line:#E2E7F0; --accent:#3D5CCC; --accent-soft:#E9EEFC; --accent-line:#C9D6F5;
+    --on:#FFFFFF; --dot:#D9462F; --atext:#B53622; --down:#BF3E29; --label:#DEA59C;
+    --bg:#FFF9EC; --surface:#FFFFFF; --ink:#3B2F2A; --muted:#7A7068;
+    --line:#F5E0D2; --accent:#D9462F; --accent-soft:#FAE5E2; --accent-line:#F1B9B0;
     --star:#F2A81D; --guide:#D8E1F2; --shadow:0 1px 2px rgba(30,41,70,.06),0 8px 24px rgba(30,41,70,.07);
   }
   *{ box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
-  html{ background:#F2F4F8; } html,body,input,button{ color-scheme:only light; } input{ background:#fff; color:var(--ink); }
+  html{ background:var(--bg); } html,body,input,button{ color-scheme:only light; } input{ background:#fff; color:var(--ink); }
   html,body{ margin:0; height:100%; height:100dvh; overflow:hidden; }
   body{ font-family:'Pretendard Variable',Pretendard,-apple-system,'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif;
     color:var(--ink); background:var(--bg);
@@ -122,7 +123,7 @@
   header{ display:flex; align-items:center; gap:10px; padding:10px 16px 6px; }
   h1{ font-family:'Roboto','Do Hyeon',sans-serif; font-weight:400; letter-spacing:.5px;
     font-size:clamp(18px,2.6vw,24px); margin:0; color:var(--ink); }
-  h1 b{ color:var(--accent); font-weight:400; }
+  h1 b{ color:var(--atext); font-weight:400; }
   .stars{ margin-left:auto; display:flex; align-items:center; gap:5px;
     font-size:clamp(14px,2vw,17px); font-weight:700; color:var(--ink);
     background:var(--surface); border:1px solid var(--line); padding:6px 13px; border-radius:999px; }
@@ -134,10 +135,10 @@
   .group{ flex:0 0 auto; border:none; cursor:pointer; font-family:inherit; font-weight:700;
     font-size:clamp(13px,1.9vw,15px); padding:7px 18px; border-radius:8px;
     background:transparent; color:var(--muted); transition:background .12s,color .12s; }
-  .group.on{ background:var(--accent); color:#fff; }
+  .group.on{ background:var(--accent); color:var(--on); }
   .rectoggle{ margin-left:auto; flex:0 0 auto; border:1px solid var(--line); cursor:pointer; font-family:inherit;
     font-size:13px; font-weight:600; padding:7px 13px; border-radius:999px; background:var(--surface); color:var(--muted); }
-  .rectoggle.on{ background:var(--accent-soft); border-color:var(--accent-line); color:var(--accent); }
+  .rectoggle.on{ background:var(--accent-soft); border-color:var(--accent-line); color:var(--atext); }
   .tabs{ display:flex; gap:2px; padding:0 12px; overflow-x:auto; scrollbar-width:none;
     border-bottom:1px solid var(--line); }
   .tabs::-webkit-scrollbar{ display:none; }
@@ -145,14 +146,14 @@
   .tab{ flex:0 0 auto; border:none; cursor:pointer; font-family:inherit; font-weight:600;
     font-size:clamp(13px,1.9vw,15px); padding:9px 13px 11px; background:transparent; color:var(--muted);
     white-space:nowrap; border-radius:0; position:relative; }
-  .tab.on{ color:var(--accent); }
+  .tab.on{ color:var(--atext); }
   .tab.on::after{ content:''; position:absolute; left:10px; right:10px; bottom:0; height:2.5px;
     border-radius:2px 2px 0 0; background:var(--accent); }
   .decades{ display:none; gap:6px; overflow-x:auto; padding:8px 16px 0; scrollbar-width:none; }
   .decades::-webkit-scrollbar{ display:none; }
   .dchip{ flex:0 0 auto; border:1px solid var(--line); cursor:pointer; font-family:inherit; font-weight:600;
     background:var(--surface); color:var(--muted); border-radius:999px; padding:6px 12px; font-size:clamp(12px,1.9vw,14px); }
-  .dchip.on{ background:var(--accent); border-color:var(--accent); color:#fff; }
+  .dchip.on{ background:var(--accent); border-color:var(--accent); color:var(--on); }
   .strip{ display:flex; gap:8px; overflow-x:auto; padding:10px 16px; scrollbar-width:none; }
   .strip::-webkit-scrollbar{ display:none; }
   .pick{ flex:0 0 auto; min-width:clamp(46px,7.5vw,58px); height:clamp(46px,7.5vw,58px);
@@ -181,7 +182,7 @@
   .pick.rename{ font-family:inherit; font-size:14px; font-weight:600; color:var(--muted); }
   .nameerr{ min-height:20px; margin-top:8px; font-size:13px; color:#C2410C; }
   .pick:active{ background:var(--bg); }
-  .pick.on{ border:2px solid var(--accent); background:var(--accent-soft); color:var(--accent); }
+  .pick.on{ border:2px solid var(--accent); background:var(--accent-soft); color:var(--atext); }
   .stage{ flex:1; position:relative; padding:2px 16px 6px; min-height:0; }
   .card{ position:relative; width:100%; height:100%; background:var(--surface); border-radius:18px;
     border:1px solid var(--line); box-shadow:var(--shadow); overflow:hidden; }
@@ -189,17 +190,17 @@
   .swatch{ padding:0; overflow:hidden; } .swatch canvas{ position:static; display:block; pointer-events:none; }
   .name,.steps{ z-index:1; }
   .name{ position:absolute; top:12px; left:0; right:0; text-align:center; font-family:'Roboto','Do Hyeon',sans-serif;
-    font-size:clamp(18px,2.6vw,26px); color:#AFBBD2; pointer-events:none; letter-spacing:1px; }
+    font-size:clamp(18px,2.6vw,26px); color:var(--label); pointer-events:none; letter-spacing:1px; }
   .steps{ position:absolute; top:12px; left:14px; display:none; gap:5px; pointer-events:none; }
   .stepchip{ font-size:12px; font-weight:700; color:var(--muted); background:var(--surface);
     border:1px solid var(--line); border-radius:999px; padding:4px 10px; }
-  .stepchip.on{ color:#fff; background:var(--accent); border-color:var(--accent); }
-  .stepchip.done{ color:var(--accent); background:var(--accent-soft); border-color:var(--accent-line); }
+  .stepchip.on{ color:var(--on); background:var(--accent); border-color:var(--accent); }
+  .stepchip.done{ color:var(--atext); background:var(--accent-soft); border-color:var(--accent-line); }
   .yay{ position:absolute; inset:0; display:none; align-items:center; justify-content:center;
     flex-direction:column; background:rgba(255,255,255,.72); backdrop-filter:blur(3px);
     font-size:clamp(38px,7vw,64px); z-index:5; }
   .yay.show{ display:flex; animation:pop .35s cubic-bezier(.2,1.4,.4,1); }
-  .yay small{ font-family:'Roboto','Do Hyeon',sans-serif; font-size:clamp(22px,3.4vw,32px); color:var(--accent); margin-top:6px; }
+  .yay small{ font-family:'Roboto','Do Hyeon',sans-serif; font-size:clamp(22px,3.4vw,32px); color:var(--atext); margin-top:6px; }
   @keyframes pop{ from{transform:scale(.7);opacity:0} to{transform:scale(1);opacity:1} }
   .controls{ display:flex; align-items:center; gap:6px; padding:6px 16px 12px;
     flex-wrap:wrap; justify-content:center; }
@@ -208,16 +209,16 @@
     box-shadow:0 0 0 1px var(--line); }
   .swatch.on{ box-shadow:0 0 0 2px var(--accent); }
   .thick{ display:flex; align-items:center; gap:6px; font-size:12px; font-weight:600; color:var(--muted); }
-  .thick input{ width:76px; accent-color:var(--accent); }
+  .thick input{ width:76px; accent-color:var(--dot); }
   .btn{ border:1px solid var(--line); cursor:pointer; font-family:inherit; font-weight:600;
     color:var(--ink); background:var(--surface); font-size:clamp(12px,1.8vw,14px);
     padding:9px 12px; border-radius:10px; display:flex; align-items:center; gap:4px;
     transition:background .12s,border-color .12s,color .12s; }
   .btn:active{ background:var(--bg); }
   .btn:disabled{ opacity:.4; }
-  .btn.order.on, .btn.exam.on{ background:var(--accent-soft); border-color:var(--accent-line); color:var(--accent); }
-  .btn.done{ background:var(--accent); border-color:var(--accent); color:#fff; font-weight:700; padding:9px 16px; }
-  .btn.done:active{ background:#3450B5; }
+  .btn.order.on, .btn.exam.on{ background:var(--accent-soft); border-color:var(--accent-line); color:var(--atext); }
+  .btn.done{ background:var(--accent); border-color:var(--accent); color:var(--on); font-weight:700; padding:9px 16px; }
+  .btn.done:active{ background:var(--down); }
   .sep{ width:1px; height:22px; background:var(--line); }
   .agecol{ display:flex; flex-direction:column; gap:8px; }
   .btn.agebtn{ background:var(--surface); justify-content:center; flex-direction:column; padding:13px;
@@ -282,6 +283,13 @@
     .controls.open{ position:relative; z-index:2; background:var(--bg); }
   }
   @media (max-width:340px){ .swatch{ width:22px; height:22px; } .colors{ gap:6px; } }
+  /* 알록달록: 탭·버튼마다 다른 파스텔색 */
+  [data-pal=rainbow] .tab{ border-radius:999px; margin:3px 2px 8px; padding:7px 13px; color:var(--ink); background:#FFE1D6; }
+  [data-pal=rainbow] .tab:nth-of-type(5n+2){ background:#FFEDB0; } [data-pal=rainbow] .tab:nth-of-type(5n+3){ background:#DDF3CB; }
+  [data-pal=rainbow] .tab:nth-of-type(5n+4){ background:#D3EEF8; } [data-pal=rainbow] .tab:nth-of-type(5n){ background:#EADFFB; }
+  [data-pal=rainbow] .tab.on{ background:var(--accent); color:var(--on); } [data-pal=rainbow] .tab.on::after{ display:none; }
+  [data-pal=rainbow] #sound{ background:#FFE9A0; border-color:#F6D667; } [data-pal=rainbow] #clear{ background:#DDEFF9; border-color:#B4DAEC; }
+  [data-pal=rainbow] #prev,[data-pal=rainbow] #next{ background:#DDF3CB; border-color:#B9DF9C; } [data-pal=rainbow] #more{ background:#EFE6FC; border-color:#D5C2F3; }
 </style>
 </head>
 <body>
@@ -357,13 +365,13 @@
       <h3>누구랑 같이 쓸까?</h3>
       <div class="friends"><button class="friend" data-friend="girl" aria-label="양갈래 머리 친구"><img src="img/f-hero-girl-hi.webp" alt=""></button><button class="friend" data-friend="boy" aria-label="초록 옷 친구"><img src="img/f-hero-boy-hi.webp" alt=""></button></div>
       <h3 style="margin-top:16px">몇 살이야?</h3>
-      <div style="font-size:14px;color:#8a93ad;margin:-6px 0 10px">추천 탭과 펜·난이도를 맞춰드려요 (언제든 오른쪽 위 설정에서 변경)</div>
+      <div style="font-size:14px;color:var(--muted);margin:-6px 0 10px">추천 탭과 펜·난이도를 맞춰드려요 (언제든 오른쪽 위 설정에서 변경)</div>
       <div class="agecol">
         <button class="btn agebtn" data-tier="play">놀이 · 만 3~4세<span>도형·그림 따라그리기</span></button>
         <button class="btn agebtn" data-tier="start">글자 시작 · 만 5~6세<span>자음·모음·숫자·가나다</span></button>
         <button class="btn agebtn" data-tier="write">쓰기 · 만 7~8세<span>받침·영어·받아쓰기</span></button>
         <button class="rectoggle" id="ageall" style="margin:4px auto 0">전체 다 보기</button>
-        <div style="font-size:12px;color:#8a93ad">안내 음성은 AI로 만들었어요</div>
+        <div style="font-size:12px;color:var(--muted)">안내 음성은 AI로 만들었어요</div>
         <button class="rectoggle" id="ageclose" style="margin:0 auto;display:none">닫기</button>
       </div>
     </div>
@@ -792,6 +800,12 @@ const SETS = {
 };
 
 const COLORS=["#FF6B6B","#4D96FF","#6BCB77","#9B6BFF","#FF924C","#3a3a55"];
+// 앱 색 조합(tools/palette.py 에서 만듦)
+const PALS={"rainbow": {"name": "알록달록", "bg": "#FFF9EC", "ink": "#3B2F2A", "muted": "#7A7068", "line": "#F5E0D2", "ac": "#D9462F", "dot": "#D9462F", "on": "#FFFFFF", "tx": "#B53622", "soft": "#FAE5E2", "aline": "#F1B9B0", "down": "#BF3E29", "guide": "#F8DDD8", "edge": "#E4B7AF", "box": "#F2DDD9", "dash": "#F6E7E4", "label": "#DEA59C", "demo": "#E47E6D"}};
+let PAL=PALS['rainbow'];
+function setPal(k){ PAL=PALS[k]||PAL; const s=document.documentElement.style, m={bg:'bg',ink:'ink',muted:'muted',line:'line',ac:'accent',dot:'dot',on:'on',tx:'atext',soft:'accent-soft',aline:'accent-line',down:'down',label:'label'};
+  for(const a in m) s.setProperty('--'+m[a],PAL[a]); document.documentElement.dataset.pal=k; document.querySelector('meta[name=theme-color]').content=PAL.bg; }
+setPal('rainbow');
 const THEMES=[
   {name:'기본', pg1:'#EAF4FF', pg2:'#F3ECFF', card:'#ffffff', wm:''},
   {name:'우주', pg1:'#2b2b5c', pg2:'#3a2a66', card:'#f5f4ff', wm:'🚀'},
@@ -982,10 +996,10 @@ function drawGuide(){
   if(set.type==='stroke' && (!hideGuide()||(set.hand&&!examMode))){
     for(let k=0;k<nc;k++){ const bx=ox+side*k;
       ctx.save();
-      ctx.strokeStyle='#E4E9F2'; ctx.lineWidth=1.5;
+      ctx.strokeStyle=PAL.box; ctx.lineWidth=1.5;
       ctx.beginPath(); ctx.roundRect(bx,oy,side,side,14); ctx.stroke();
-      if(mode==='upper'||mode==='lower'){ (mode==='upper'?[16,84]:[12,38,70,94]).forEach(v=>{ const base=v===84||v===70; ctx.strokeStyle=base?'#F0B9A8':'#DDE4F0'; ctx.setLineDash(base?[]:[7,9]); ctx.beginPath(); ctx.moveTo(bx+8,oy+side*v/100); ctx.lineTo(bx+side-8,oy+side*v/100); ctx.stroke(); }); ctx.restore(); continue; }
-      ctx.setLineDash([7,9]); ctx.strokeStyle='#EAEFF7';
+      if(mode==='upper'||mode==='lower'){ (mode==='upper'?[16,84]:[12,38,70,94]).forEach(v=>{ const base=v===84||v===70; ctx.strokeStyle=base?'#F0B9A8':PAL.box; ctx.setLineDash(base?[]:[7,9]); ctx.beginPath(); ctx.moveTo(bx+8,oy+side*v/100); ctx.lineTo(bx+side-8,oy+side*v/100); ctx.stroke(); }); ctx.restore(); continue; }
+      ctx.setLineDash([7,9]); ctx.strokeStyle=PAL.dash;
       ctx.beginPath(); ctx.moveTo(bx+side/2,oy+8); ctx.lineTo(bx+side/2,oy+side-8); ctx.stroke();
       ctx.beginPath(); ctx.moveTo(bx+8,oy+side/2); ctx.lineTo(bx+side-8,oy+side/2); ctx.stroke();
       ctx.restore(); }
@@ -1016,9 +1030,9 @@ function renderSteps(){ const el=$('steps'); if(!el) return;
 }
 function drawCurMarker(){ const sts=curStrokes(); if(curStrokeIdx>=sts.length) return;
   const p=MG(sts[curStrokeIdx][0]);
-  ctx.save(); ctx.strokeStyle='#3D5CCC'; ctx.lineWidth=3.5; ctx.globalAlpha=0.9;
+  ctx.save(); ctx.strokeStyle=PAL.dot; ctx.lineWidth=3.5; ctx.globalAlpha=0.9;
   ctx.beginPath(); ctx.arc(p.x,p.y, side*(hand()?0.062:0.075), 0, Math.PI*2); ctx.stroke();
-  ctx.globalAlpha=0.25; ctx.fillStyle='#3D5CCC';
+  ctx.globalAlpha=0.25; ctx.fillStyle=PAL.dot;
   ctx.beginPath(); ctx.arc(p.x,p.y, side*(hand()?0.062:0.075), 0, Math.PI*2); ctx.fill(); ctx.restore();
 }
 function checkCurStroke(){
@@ -1072,16 +1086,16 @@ function drawStrokeGuide(r){
     ctx.save(); ctx.textAlign='center'; ctx.textBaseline='middle';
     const fs=fitFont(ctx, ch, side*0.92, side*0.72);
     if(!hideGuide()){
-      ctx.fillStyle='#DCE4F4'; ctx.fillText(ch, r.width/2, r.height/2+side*0.03);
-      ctx.lineWidth=2.5; ctx.strokeStyle='#B9C7E6'; ctx.strokeText(ch, r.width/2, r.height/2+side*0.03);
+      ctx.fillStyle=PAL.guide; ctx.fillText(ch, r.width/2, r.height/2+side*0.03);
+      ctx.lineWidth=2.5; ctx.strokeStyle=PAL.edge; ctx.strokeText(ch, r.width/2, r.height/2+side*0.03);
     }
     setGmap(r,ch);
     ctx.restore();
     if(hideGuide()) return;
   } else {
-    if(hideGuide()){ if(set.hand&&!examMode){ ctx.fillStyle='#AFBBD2'; // 혼자 쓰기: 시작하는 자리만 점으로
+    if(hideGuide()){ if(set.hand&&!examMode){ ctx.fillStyle=PAL.label; // 혼자 쓰기: 시작하는 자리만 점으로
         curStrokes().forEach(s=>{ const q=M(s[0]); ctx.beginPath(); ctx.arc(q.x,q.y,Math.max(4,side*0.014),0,Math.PI*2); ctx.fill(); }); } return; }
-    ctx.lineCap='round'; ctx.lineJoin='round'; ctx.strokeStyle='#DCE4F4'; ctx.lineWidth=side*guideW();
+    ctx.lineCap='round'; ctx.lineJoin='round'; ctx.strokeStyle=PAL.guide; ctx.lineWidth=side*guideW();
     curStrokes().forEach(s=>{ ctx.beginPath(); s.forEach((p,i)=>{const q=M(p); i?ctx.lineTo(q.x,q.y):ctx.moveTo(q.x,q.y);}); ctx.stroke(); });
   }
   if(showOrder && set.hand){ if(cols()===1) orderMarks(curStrokes()); return; }
@@ -1096,12 +1110,12 @@ function drawWordGuide(r){ /* word sets: no step mode */
     drawPic(emoji, r.width/2, r.height*0.25, base*0.4);
   }
   if(examMode) return;
-  if(wordHand()){ ctx.save(); ctx.lineCap='round'; ctx.lineJoin='round'; ctx.strokeStyle='#DCE4F4'; ctx.lineWidth=side*guideW();
+  if(wordHand()){ ctx.save(); ctx.lineCap='round'; ctx.lineJoin='round'; ctx.strokeStyle=PAL.guide; ctx.lineWidth=side*guideW();
     curStrokes().forEach(s=>{ ctx.beginPath(); s.forEach((p,i)=>{ const q=M(p); i?ctx.lineTo(q.x,q.y):ctx.moveTo(q.x,q.y); }); ctx.stroke(); }); ctx.restore(); return; }
   let fs=base*0.52; const maxW=r.width*0.90; ctx.font=`${fs}px 'Roboto','Do Hyeon',sans-serif`;
   while(ctx.measureText(word).width>maxW && fs>10){ fs-=2; ctx.font=`${fs}px 'Roboto','Do Hyeon',sans-serif`; }
-  ctx.fillStyle='#DCE4F4'; ctx.fillText(word, r.width/2, r.height*wy);
-  ctx.lineWidth=2.5; ctx.strokeStyle='#B9C7E6'; ctx.strokeText(word, r.width/2, r.height*wy);
+  ctx.fillStyle=PAL.guide; ctx.fillText(word, r.width/2, r.height*wy);
+  ctx.lineWidth=2.5; ctx.strokeStyle=PAL.edge; ctx.strokeText(word, r.width/2, r.height*wy);
 }
 // 획 번호와 화살표
 function orderMarks(S){ const put=[], R=5.4;  // 번호가 겹치면 획을 따라 조금씩 옮김
@@ -1113,7 +1127,7 @@ function arrow(a,b,k){ const ang=Math.atan2(b.y-a.y,b.x-a.x), s=side*(k||0.055);
   ctx.lineTo(b.x-s*Math.cos(ang-0.5), b.y-s*Math.sin(ang-0.5));
   ctx.lineTo(b.x-s*Math.cos(ang+0.5), b.y-s*Math.sin(ang+0.5)); ctx.closePath(); ctx.fill(); }
 function num(p,n,k){ const rad=side*(k||0.052);
-  ctx.fillStyle='#3D5CCC'; ctx.beginPath(); ctx.arc(p.x,p.y,rad,0,Math.PI*2); ctx.fill();
+  ctx.fillStyle=PAL.dot; ctx.beginPath(); ctx.arc(p.x,p.y,rad,0,Math.PI*2); ctx.fill();
   ctx.fillStyle='#fff'; ctx.font=`${rad*1.4}px 'Roboto','Do Hyeon',sans-serif`;
   ctx.textAlign='center'; ctx.textBaseline='middle'; ctx.fillText(n, p.x, p.y+1); }
 
@@ -1216,7 +1230,7 @@ function planHint(){ clearTimeout(hintT); const k=lastKey; hintT=setTimeout(()=>
   if(!muted) sayAll([[say,'ko']]);
  },1800); }
 // 본보기를 흐리게 다시 깔기(시작 번호 포함)
-function ghost(){ const S=curStrokes(); ctx.save(); ctx.lineCap='round'; ctx.lineJoin='round'; ctx.strokeStyle='#DCE4F4'; ctx.lineWidth=side*guideW();
+function ghost(){ const S=curStrokes(); ctx.save(); ctx.lineCap='round'; ctx.lineJoin='round'; ctx.strokeStyle=PAL.guide; ctx.lineWidth=side*guideW();
   S.forEach(s=>{ ctx.beginPath(); s.forEach((p,n)=>{ const q=M(p); n?ctx.lineTo(q.x,q.y):ctx.moveTo(q.x,q.y); }); ctx.stroke(); }); ctx.restore(); if(cols()===1) orderMarks(S); }
 // 쓰던 글씨를 지우지 않고 다시 그리기(화면 크기 변경, 손바닥 자국 지우기)
 function redrawInk(before){ const U=penLog.map(P=>({u:toUnit(P),c:P.c,w:P.w})), h=hintN; before(); hintN=h;
@@ -1268,7 +1282,7 @@ function endDraw(e){ if(!drawing) return; if(e&&e.pointerId!=null&&e.pointerId!=
     } else {
       blip(220,0.09,0.045); failCnt++;
       if(failCnt>=2 && !hinted){ hinted=true;
-        if(!muted) sayAll([['파란 동그라미에서 시작해서, 화살표를 따라 써 보세요.','ko']]);
+        if(!muted) sayAll([['숫자 동그라미에서 시작해서, 화살표를 따라 써 보세요.','ko']]);
       }
       drawGuide();
     }
@@ -1284,7 +1298,7 @@ function animateOne(pts){ return new Promise(res=>{
   for(let i=0;i<P.length-1;i++){ const d=Math.hypot(P[i+1].x-P[i].x,P[i+1].y-P[i].y); lens.push(d); total+=d; }
   if(total===0){ res(); return; }
   let dist=0, prev=P[0]; const speed=Math.max(5,total/40);
-  ctx.lineCap='round'; ctx.lineJoin='round'; ctx.strokeStyle='#7C93E0'; ctx.lineWidth=side*(hand()?guideW()*0.85:0.11*(gmap?0.8:1)*guideWF());
+  ctx.lineCap='round'; ctx.lineJoin='round'; ctx.strokeStyle=PAL.demo; ctx.lineWidth=side*(hand()?guideW()*0.85:0.11*(gmap?0.8:1)*guideWF());
   function frame(){ dist+=speed; let dd=dist,i=0;
     while(i<lens.length && dd>lens[i]){ dd-=lens[i]; i++; }
     let cur; if(i>=lens.length) cur=P[P.length-1];
