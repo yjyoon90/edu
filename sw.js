@@ -1,6 +1,6 @@
 // 글자 따라쓰기 - 서비스워커 (HTML은 네트워크 우선 → 올리면 바로 반영)
 // 그림과 음성까지 미리 받아 두어 인터넷 없이도 전부 동작
-const CACHE = 'trace-113d8f72';
+const CACHE = 'trace-3a118312';
 const ASSETS = [
   './',
   './index.html',

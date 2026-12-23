@@ -290,6 +290,7 @@
   [data-pal=rainbow] .tab.on{ background:var(--accent); color:var(--on); } [data-pal=rainbow] .tab.on::after{ display:none; }
   [data-pal=rainbow] #sound{ background:#FFE9A0; border-color:#F6D667; } [data-pal=rainbow] #clear{ background:#DDEFF9; border-color:#B4DAEC; }
   [data-pal=rainbow] #prev,[data-pal=rainbow] #next{ background:#DDF3CB; border-color:#B9DF9C; } [data-pal=rainbow] #more{ background:#EFE6FC; border-color:#D5C2F3; }
+  .pick.count{ flex-direction:column; gap:1px; } .pick.count span{ font-family:'Pretendard Variable',Pretendard,'Malgun Gothic',sans-serif; font-size:12px; font-weight:600; }
 </style>
 </head>
 <body>
@@ -759,6 +760,8 @@ function nameItems(){ const ch=[...childName];
   const it=ch.map(c=>[c,c]);
   if(ch.length>1){ STROKES.name.push(ch.flatMap((c,i)=>HAND.syl(c).map(s=>s.map(([x,y])=>[x+100*i,y])))); it.push([childName,childName]); }
   return it; }
+// 숫자 낱말(하나~열, one~ten): 위에 숫자와 그 수만큼의 별, 아래에 낱말
+const countItems=a=>a.map(w=>[w,w,'⭐']);
 const SETS = {
   ko_name:{ label:"내 이름", lang:"ko-KR", type:'stroke', skey:'name', useFont:false, hand:true, items:nameItems() },
   consonant:{ label:"자음", lang:"ko-KR", type:'stroke', skey:'consonant', useFont:false, hand:true,
@@ -767,10 +770,12 @@ const SETS = {
     items:[["ㅏ","아"],["ㅑ","야"],["ㅓ","어"],["ㅕ","여"],["ㅗ","오"],["ㅛ","요"],["ㅜ","우"],["ㅠ","유"],["ㅡ","으"],["ㅣ","이"]] },
   syllable:{ label:"가나다", lang:"ko-KR", type:'stroke', skey:'syllable', useFont:false, hand:true, items:SYL.map(s=>[s,s]) },
   ko_num:{ label:"숫자", lang:"ko-KR", type:'stroke', skey:'num0', useFont:false, hand:true, isNum:true, items:NUM_ITEMS_KO[0] },
+  ko_count:{ label:"하나 둘", lang:"ko-KR", type:'word', count:true, items:countItems([...NUM_KO.slice(0,9),'열']) },
   ko_shape:{ label:"도형", lang:"ko-KR", type:'stroke', skey:'shape', useFont:false, hand:true, items:SHAPE_CH.map((c,i)=>[c,SHAPE_KO[i]]) },
   upper:{ label:"ABC", lang:"en-US", type:'stroke', skey:'upper', useFont:false, hand:true, items:"ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("").map(c=>[c,c]) },
   lower:{ label:"abc", lang:"en-US", type:'stroke', skey:'lower', useFont:false, hand:true, items:"abcdefghijklmnopqrstuvwxyz".split("").map(c=>[c,c.toUpperCase()]) },
-  en_num:{ label:"숫자", lang:"en-US", type:'stroke', skey:'num0', useFont:false, hand:true, isNum:true, items:NUM_ITEMS_EN[0] },
+  en_num:{ label:"123", lang:"en-US", type:'stroke', skey:'num0', useFont:false, hand:true, isNum:true, items:NUM_ITEMS_EN[0] },
+  en_count:{ label:"one two", lang:"en-US", type:'word', count:true, items:countItems([...NUM_EN.slice(0,9),'ten']) },
   en_shape:{ label:"도형", lang:"en-US", type:'stroke', skey:'shape', useFont:false, hand:true, items:SHAPE_CH.map((c,i)=>[c,SHAPE_EN[i]]) },
 
   ko_animals: wordSet("동물","ko-KR",[["강아지","🐶"],["고양이","🐱"],["토끼","🐰"],["곰","🐻"],["사자","🦁"],["코끼리","🐘"],["호랑이","🐯"],["원숭이","🐵"],["돼지","🐷"],["병아리","🐤"]]),
@@ -820,8 +825,8 @@ let stepMode=true, curStep=1, curStrokeIdx=0, lastKey='', failCnt=0, hinted=fals
 let tier=null, recOnly=false, strokeThr=0.35, wordThr=0.42, penStrokes=0;
 const TIERS={
   play:{ pen:24, grade:0.30, mode:'ko_shape', rec:{ ko:['ko_name','ko_shape','ko_color','ko_animals','ko_food','ko_family','ko_nature'], en:['en_shape','en_color','en_animals','en_food'] } },
-  start:{ pen:18, grade:0.35, mode:'consonant', rec:{ ko:['ko_name','consonant','vowel','ko_num','syllable','ko_animals','ko_food','ko_custom'], en:['upper','lower','en_num','en_animals','en_custom'] } },
-  write:{ pen:14, grade:0.42, mode:'syllable', rec:{ ko:['ko_name','syllable','ko_batchim','consonant','vowel','ko_num','ko_color','ko_custom'], en:['upper','lower','en_num','en_animals','en_food','en_custom'] } }
+  start:{ pen:18, grade:0.35, mode:'consonant', rec:{ ko:['ko_name','consonant','vowel','ko_num','ko_count','syllable','ko_animals','ko_food','ko_custom'], en:['upper','lower','en_num','en_count','en_animals','en_custom'] } },
+  write:{ pen:14, grade:0.42, mode:'syllable', rec:{ ko:['ko_name','syllable','ko_batchim','consonant','vowel','ko_num','ko_count','ko_color','ko_custom'], en:['upper','lower','en_num','en_count','en_animals','en_food','en_custom'] } }
 };
 
 const $=id=>document.getElementById(id);
@@ -895,8 +900,9 @@ function visibleKeys(){
 function buildTabs(){
   tabsEl.innerHTML=''; let prev=null;
   visibleKeys().forEach(key=>{ const set=SETS[key];
-    if(prev==='stroke' && set.type!=='stroke'){ const sp=document.createElement('div'); sp.className='tab-sep'; tabsEl.appendChild(sp); }
-    prev=set.type;
+    const kind=set.count?'stroke':set.type; // 숫자 낱말은 숫자 옆에 붙여 둠
+    if(prev==='stroke' && kind!=='stroke'){ const sp=document.createElement('div'); sp.className='tab-sep'; tabsEl.appendChild(sp); }
+    prev=kind;
     const b=document.createElement('button');
     b.className='tab'+(set.type!=='stroke'?' word':'')+(key===mode?' on':''); b.textContent=set.label;
     b.onclick=()=>{ if(playing)return; mode=key; idx=0;
@@ -926,6 +932,15 @@ function renderDecades(){
     decadesEl.appendChild(b); });
   const on=decadesEl.children[numDecade]; if(on) on.scrollIntoView({behavior:'smooth',block:'nearest',inline:'center'});
 }
+const strokeSvg=(S,h)=>`<svg height="${h}" width="${h}" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="10" stroke-linecap="round" stroke-linejoin="round">${S.map(s=>`<path d="M${s.map(p=>p[0].toFixed(1)+' '+p[1].toFixed(1)).join('L')}"/>`).join('')}</svg>`;
+// 숫자와 그 수만큼의 별을 그림 자리에 그림. 별은 한 줄에 다섯 개씩
+function drawCount(r,n){
+  const H=r.height*0.4, W=r.width*0.9, per=Math.min(n,5), rows=Math.ceil(n/5), d=Math.min(H*0.86,W*0.27), gap=d*0.16;
+  const s=Math.min(d*0.62,(W-d-gap)/per,H*0.92/rows), x0=(r.width-d-gap-s*per)/2, y=r.height*0.05+H/2;
+  ctx.save(); ctx.lineCap='round'; ctx.lineJoin='round'; ctx.strokeStyle=PAL.dot; ctx.lineWidth=d*0.1;
+  numStrokes(String(n)).forEach(q=>{ ctx.beginPath(); q.forEach((p,i)=>{ const x=x0+p[0]/100*d, z=y-d/2+p[1]/100*d; i?ctx.lineTo(x,z):ctx.moveTo(x,z); }); ctx.stroke(); }); ctx.restore();
+  for(let i=0;i<n;i++) drawPic('⭐', x0+d+gap+s*(i%5+0.5), y+s*(Math.floor(i/5)-(rows-1)/2), s*0.88);
+}
 function renderStrip(){
   const set=SETS[mode];
   if(set.isNum) applyDecade();
@@ -935,6 +950,7 @@ function renderStrip(){
     b.className='pick'+(i===idx?' on':'');
     if(set.hand){ const n=mode==='ko_name'?[...it[0]].length:1, S=STROKES[set.skey][i]; b.setAttribute('aria-label',it[1]);
       b.innerHTML=`<svg height="34" width="${34*n}" viewBox="0 0 ${100*n} 100" fill="none" stroke="currentColor" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">${S.map(s=>`<path d="M${s.map(p=>p[0].toFixed(1)+' '+p[1].toFixed(1)).join('L')}"/>`).join('')}</svg>`; }
+    else if(set.count){ b.classList.add('count'); b.innerHTML=strokeSvg(numStrokes(String(i+1)),24)+'<span>'+it[0]+'</span>'; b.setAttribute('aria-label',(i+1)+' '+it[0]); }
     else if(set.type!=='stroke'){ b.innerHTML=picTag(it[2]); b.setAttribute('aria-label',it[0]); }
     else b.textContent=it[0];
     b.onclick=()=>{ if(playing)return; idx=i; renderStrip(); drawGuide(); };
@@ -1107,7 +1123,7 @@ function drawWordGuide(r){ /* word sets: no step mode */
   ctx.textAlign='center'; ctx.textBaseline='middle';
   const wy = set.noEmoji ? 0.54 : 0.66;
   if(!set.noEmoji && !(set.type==='custom'&&wordHand())){
-    drawPic(emoji, r.width/2, r.height*0.25, base*0.4);
+    if(set.count) drawCount(r,idx+1); else drawPic(emoji, r.width/2, r.height*0.25, base*0.4);
   }
   if(examMode) return;
   if(wordHand()){ ctx.save(); ctx.lineCap='round'; ctx.lineJoin='round'; ctx.strokeStyle=PAL.guide; ctx.lineWidth=side*guideW();
