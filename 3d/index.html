@@ -344,16 +344,16 @@ body[data-s=write] #t3 [data-s=write]{ display:grid; }
 
   <section data-s="pick" class="onb">
     <div class="otop"><button class="rnd" data-go="start" aria-label="뒤로"></button><div class="bar"><i class="on"></i><i></i><i></i></div><span>1 / 3</span></div>
-    <div class="obody"><h2>누구랑 같이 <br>쓸까요?</h2><p>고른 친구에 맞춰 화면 색이 바뀌어요.</p>
+    <div class="obody"><h2>어떤 아이가 <br>사용하나요?</h2><p>고른 아이에 맞춰 화면 색이 바뀌어요.</p>
       <div class="picks"><button data-pick="girl"><img src="img/girlp.webp" alt=""><b>여자아이</b></button><button data-pick="boy"><img src="img/boyp.webp" alt=""><b>남자아이</b></button></div></div>
   </section>
 
   <section data-s="who" class="onb">
     <div class="otop"><button class="rnd" data-go="pick" aria-label="뒤로"></button><div class="bar"><i class="on"></i><i class="on"></i><i></i></div><span>2 / 3</span></div>
     <div class="obody two">
-      <div class="hi"><h2>반가워! <br>이름이 뭐야?</h2><img data-kid="" alt=""></div>
+      <div class="hi"><h2>아이 이름이 <br>무엇인가요?</h2><img data-kid="" alt=""></div>
       <div class="col"><input id="tname" maxlength="4" placeholder="이름을 써 주세요" aria-label="아이 이름" autocomplete="off"><div class="err" id="terr" role="alert"></div>
-        <h3>몇 살이야?</h3>
+        <h3>몇 살인가요?</h3>
         <div class="ages" data-ages></div>
         <button class="big" id="whogo">다음</button></div>
     </div>
@@ -361,8 +361,8 @@ body[data-s=write] #t3 [data-s=write]{ display:grid; }
 
   <section data-s="ready" class="onb">
     <div class="otop"><button class="rnd" data-go="who" aria-label="뒤로"></button><div class="bar"><i class="on"></i><i class="on"></i><i class="on"></i></div><span>3 / 3</span></div>
-    <div class="obody two"><div class="hi"><h2>거의 다 됐어!</h2><img data-kid="j" alt=""></div>
-      <div class="col"><div class="box" data-hand></div><div class="box" data-voice></div><button class="big" id="readygo">시작할래!</button></div></div>
+    <div class="obody two"><div class="hi"><h2>거의 다 됐어요!</h2><img data-kid="j" alt=""></div>
+      <div class="col"><div class="box" data-hand></div><div class="box" data-voice></div><button class="big" id="readygo">시작하기</button></div></div>
   </section>
 
   <section data-s="main">
@@ -386,7 +386,7 @@ body[data-s=write] #t3 [data-s=write]{ display:grid; }
   <section data-s="set">
     <div class="wtop"><button class="rnd" data-go="main" aria-label="뒤로"></button><h2>설정</h2></div>
     <div class="setbody">
-      <div class="box"><h3>같이 쓸 친구</h3><div class="seg" id="setkid"><button data-k="girl">여자아이</button><button data-k="boy">남자아이</button></div></div>
+      <div class="box"><h3>사용하는 아이</h3><div class="seg" id="setkid"><button data-k="girl">여자아이</button><button data-k="boy">남자아이</button></div></div>
       <div class="box"><h3>이름</h3><div class="namerow"><input id="sname" maxlength="4" aria-label="아이 이름" autocomplete="off"><button id="snameok">바꾸기</button></div><div class="err" id="serr" role="alert"></div></div>
       <div class="box"><h3>나이</h3><div class="ages" data-ages></div></div>
       <div class="box" data-hand></div><div class="box" data-voice></div>
@@ -1693,7 +1693,7 @@ renderGroups(); buildTabs(); renderStrip(); applyTheme(); fitCanvas();
 
 <script>
 // ===== 3D 체험판 화면 (글자 인식·음성·미션은 원래 앱 코드를 그대로 씀) =====
-const V3='4a2f2f1c', q3=s=>document.querySelector(s), qa=s=>[...document.querySelectorAll(s)], im3=n=>'img/'+n+'.webp?v='+V3;
+const V3='08c93180', q3=s=>document.querySelector(s), qa=s=>[...document.querySelectorAll(s)], im3=n=>'img/'+n+'.webp?v='+V3;
 const ICO={ back:'M15 5l-7 7 7 7', prev:'M15 5l-7 7 7 7', gear:'M4 7h9M17 7h3M4 17h3M11 17h9M15 5a2 2 0 1 1 0 4 2 2 0 0 1 0-4M9 15a2 2 0 1 1 0 4 2 2 0 0 1 0-4', pen:'M5 19l1-4L16 5l3 3L9 18zM14 7l3 3', x:'M6 6l12 12M18 6L6 18', ear:'M5 9.500v5h3.500L13 18V6L8.500 9.500zM16 9.500a4 4 0 0 1 0 5M18.500 7a7.500 7.500 0 0 1 0 10', wipe:'M8.500 18.500l-4-4a1.500 1.500 0 0 1 0-2l7-7a1.500 1.500 0 0 1 2 0l5 5a1.500 1.500 0 0 1 0 2l-6 6zM8.500 9l6.500 6.500M12 19h7.500', ok:'M5 12.500l4.500 4.500L19 7.500' };
 const svg3=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${ICO[k]}"/></svg>`;
 const put3=(k,v)=>{ try{ localStorage.setItem(k,v); }catch(e){} }, get3=k=>{ try{ return localStorage.getItem(k); }catch(e){ return null; } };
@@ -1745,13 +1745,16 @@ qa('#setkid button').forEach(b=>b.onclick=()=>{ setFriend(b.dataset.k); put3('t3
 let lefty=get3('t3d_hand')==='l'; muted=get3('t3d_mute')==='1';
 function seg3(sel,title,sub,ops,cur,set){ qa(sel).forEach(el=>{ el.innerHTML=`<h3>${title}</h3><p>${sub}</p><div class="seg"></div>`; ops.forEach(([v,t])=>{ const b=document.createElement('button'); b.textContent=t; b.className=v===cur()?'on':''; b.setAttribute('aria-pressed',String(v===cur())); b.onclick=()=>{ set(v); drawPrefs(); blip(620,.06,.04); }; el.lastChild.append(b); }); }); }
 function drawPrefs(){ document.body.classList.toggle('lefty',lefty);
-  seg3('[data-hand]','어느 손으로 써?','글자가 손에 가리지 않게 단추 자리를 바꿔요.',[[true,'왼손'],[false,'오른손']],()=>lefty,v=>{ lefty=v; put3('t3d_hand',v?'l':'r'); });
+  seg3('[data-hand]','어느 손으로 쓰나요?','글자가 손에 가리지 않게 단추 자리를 바꿔요.',[[true,'왼손'],[false,'오른손']],()=>lefty,v=>{ lefty=v; put3('t3d_hand',v?'l':'r'); });
   seg3('[data-voice]','안내 목소리','글자를 읽어 주고 칭찬해 줘요.',[[false,'켜기'],[true,'끄기']],()=>muted,v=>{ muted=v; put3('t3d_mute',v?'1':'0'); if(v) hush(); }); }
 $('readygo').onclick=()=>{ put3('t3d_ready','1'); fanfare(); go('main'); if(!mission().seen) openMission(true); };
 $('setrec').onclick=openRecord;
 
 // ----- 메인 -----
-function drawMain(){ $('hey').textContent=childName+(batch(childName)?'아':'야')+', 안녕!'; showStars(); const n=mission().done.filter(Boolean).length;
+// 부를 때는 성을 뺌: 세 글자는 흔한 성으로 시작할 때 첫 글자를, 네 글자는 두 글자 성까지 살핌. 두 글자 이하는 이름만 쓴 것으로 보고 그대로 둠
+const SUR1='김이박최정강조윤장임한오서신권황안송류유전홍고문양손배백허남심노로하곽성차주우구민진지엄채원천방공현함변염여추도소석선설마길연위표명기반왕금옥육인맹제모탁국어은편용', SUR2=['남궁','황보','제갈','선우','독고','사공','서문','동방'];
+const givenName=n=>n.length===4&&SUR2.includes(n.slice(0,2))?n.slice(2):n.length>=3&&SUR1.includes(n[0])?n.slice(1):n;
+function drawMain(){ const nm=givenName(childName); $('hey').textContent=nm+(batch(nm)?'아':'야')+', 안녕!'; showStars(); const n=mission().done.filter(Boolean).length;
   $('mcard').innerHTML=`<img src="${im3('star')}" alt=""><span>${n===3?'오늘의 미션을 다 했어요':'오늘의 미션'}<i><u style="width:${Math.max(4,n/3*100)}%"></u></i></span><b>${n} / 3</b>`; }
 $('mcard').onclick=()=>openMission(false);
 qa('[data-lang]').forEach(b=>b.onclick=()=>{ group=b.dataset.lang; blip(700,.08,.05); go('map'); });
