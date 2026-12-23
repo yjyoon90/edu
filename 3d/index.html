@@ -327,12 +327,18 @@ body[data-s=write] #t3 [data-s=write]{ display:grid; }
 @media (orientation:portrait) and (max-height:700px){ .t3 #sound,.t3 #clear,.t3 #done{ min-height:54px; } .obody{ padding-top:14px; } .hi img{ width:112px; } #t3 .ages button{ min-height:54px; } .t3 #tname{ height:58px; } }
 @media (min-width:700px) and (orientation:portrait){ .otop,.obody,.mtop{ max-width:820px; width:100%; margin:0 auto; } .srow{ padding-right:150px; min-height:128px; } .srow img{ width:112px; } .tip{ font-size:22px; } .pslot{ padding:0 24px; } .t3 .controls{ padding-left:24px; padding-right:24px; } .t3 #sound,.t3 #clear,.t3 #done{ min-height:74px; font-size:21px; } #t3 .stepchip{ min-height:54px; font-size:20px; } }
 @media (prefers-reduced-motion:reduce){ .t3 *{ animation:none !important; } .conf{ display:none; } }
+/* 정사각형에 가까운 화면(폴드폰, PC 창): 제목을 아래 판에 올려 얼굴을 가리지 않게 */
+@media (min-aspect-ratio:7/10) and (max-aspect-ratio:27/20){
+  .langs{ grid-template-rows:1fr 1fr; grid-template-columns:1fr; } .langs img{ object-position:50% 30%; }
+  .bgp img{ height:86%; object-position:14% 40%; } #t3 [data-s=start]{ background:#FDDDB0; }
+  .startbox{ left:0; right:0; top:auto; bottom:0; transform:none; padding:22px var(--pad) calc(26px + env(safe-area-inset-bottom)); border-radius:36px 36px 0 0; background:#FFF2EA; } .startbox h1{ font-size:clamp(34px,6vw,56px); } .startbox p{ margin:4px 0 16px; }
+}
 </style>
 </head>
 <body data-s="start">
 <div id="t3">
   <section data-s="start">
-    <picture class="bgp"><source media="(orientation:landscape)" srcset="img/start_w.webp"><img src="img/start_p.webp" alt=""></picture>
+    <picture class="bgp"><source media="(min-aspect-ratio:7/10)" srcset="img/start_w.webp"><img src="img/start_p.webp" alt=""></picture>
     <div class="startbox"><h1>글자 따라쓰기</h1><p>친구와 함께 하루 세 글자씩 써요</p><button class="big dark" id="startgo">시작하기</button></div>
   </section>
 
@@ -1687,7 +1693,7 @@ renderGroups(); buildTabs(); renderStrip(); applyTheme(); fitCanvas();
 
 <script>
 // ===== 3D 체험판 화면 (글자 인식·음성·미션은 원래 앱 코드를 그대로 씀) =====
-const V3='c2b42aca', q3=s=>document.querySelector(s), qa=s=>[...document.querySelectorAll(s)], im3=n=>'img/'+n+'.webp?v='+V3;
+const V3='4a2f2f1c', q3=s=>document.querySelector(s), qa=s=>[...document.querySelectorAll(s)], im3=n=>'img/'+n+'.webp?v='+V3;
 const ICO={ back:'M15 5l-7 7 7 7', prev:'M15 5l-7 7 7 7', gear:'M4 7h9M17 7h3M4 17h3M11 17h9M15 5a2 2 0 1 1 0 4 2 2 0 0 1 0-4M9 15a2 2 0 1 1 0 4 2 2 0 0 1 0-4', pen:'M5 19l1-4L16 5l3 3L9 18zM14 7l3 3', x:'M6 6l12 12M18 6L6 18', ear:'M5 9.500v5h3.500L13 18V6L8.500 9.500zM16 9.500a4 4 0 0 1 0 5M18.500 7a7.500 7.500 0 0 1 0 10', wipe:'M8.500 18.500l-4-4a1.500 1.500 0 0 1 0-2l7-7a1.500 1.500 0 0 1 2 0l5 5a1.500 1.500 0 0 1 0 2l-6 6zM8.500 9l6.500 6.500M12 19h7.500', ok:'M5 12.500l4.500 4.500L19 7.500' };
 const svg3=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${ICO[k]}"/></svg>`;
 const put3=(k,v)=>{ try{ localStorage.setItem(k,v); }catch(e){} }, get3=k=>{ try{ return localStorage.getItem(k); }catch(e){ return null; } };
