@@ -291,13 +291,54 @@
   [data-pal=rainbow] #sound{ background:#FFE9A0; border-color:#F6D667; } [data-pal=rainbow] #clear{ background:#DDEFF9; border-color:#B4DAEC; }
   [data-pal=rainbow] #prev,[data-pal=rainbow] #next{ background:#DDF3CB; border-color:#B9DF9C; } [data-pal=rainbow] #more{ background:#EFE6FC; border-color:#D5C2F3; }
   .pick.count{ flex-direction:column; gap:1px; } .pick.count span{ font-family:'Pretendard Variable',Pretendard,'Malgun Gothic',sans-serif; font-size:12px; font-weight:600; }
+  /* ===== 미션 · 스티커 · 기록 ===== */
+  .misbtn{ margin-left:auto; display:flex; align-items:center; gap:6px; height:40px; padding:0 14px; border:1px solid #F6D667; border-radius:999px; background:#FFE9A0; color:var(--ink); font-family:inherit; font-size:14px; font-weight:700; white-space:nowrap; cursor:pointer; }
+  .misbtn.all{ background:#DDF3CB; border-color:#B9DF9C; }
+  .stars{ margin-left:0; font-family:inherit; color:var(--ink); cursor:pointer; position:relative; }
+  .stars.new::after{ content:''; position:absolute; top:-2px; right:0; width:12px; height:12px; border-radius:50%; background:var(--accent); border:2px solid var(--bg); }
+  .mbox.tall{ max-height:96dvh; } .mbox p{ color:var(--muted); font-size:14px; }
+  .mhero{ height:92px; width:auto; display:block; margin:-6px auto 4px; }
+  .mislist{ display:flex; flex-direction:column; gap:8px; }
+  .mis{ display:flex; align-items:center; gap:12px; width:100%; min-height:64px; padding:6px 14px 6px 8px; border:2px solid var(--line); border-radius:16px; background:var(--surface); color:var(--ink); font-family:inherit; font-size:17px; font-weight:700; text-align:left; cursor:pointer; }
+  .mis .th{ flex:none; width:50px; height:50px; border-radius:12px; display:flex; align-items:center; justify-content:center; background:#FFE1D6; }
+  .mis:nth-child(2) .th{ background:#DDF3CB; } .mis:nth-child(3) .th{ background:#D3EEF8; }
+  .mis .tx{ flex:1; min-width:0; } .mis .pic{ width:38px; height:38px; }
+  .mis .ck{ flex:none; width:32px; height:32px; border-radius:50%; border:2px dashed var(--label); }
+  .mis.ok{ background:#F1FAE9; border-color:#B9DF9C; } .mis.ok .ck{ border:0; }
+  .mis .ck .pic{ width:32px; height:32px; }
+  .stkpick{ display:grid; grid-template-columns:repeat(3,1fr); gap:10px; }
+  .stkpick button{ aspect-ratio:1; border:3px solid #F6D667; border-radius:18px; background:#FFF6D6; cursor:pointer; display:flex; align-items:center; justify-content:center; padding:0; }
+  .stkpick .pic{ width:74%; height:auto; }
+  .stkbook{ display:grid; grid-template-columns:repeat(5,1fr); gap:6px; }
+  .stkbook div{ aspect-ratio:1; border-radius:12px; background:var(--bg); display:flex; align-items:center; justify-content:center; }
+  .stkbook .pic{ width:76%; height:auto; } .stkbook .no .pic{ filter:brightness(0); opacity:.1; }
+  .stkbook .new{ animation:hop .55s ease-in-out 2; background:#FFE9A0; }
+  .mbox.left{ text-align:left; } .mbox.left h3{ text-align:center; } .mbox h4{ margin:16px 0 8px; font-size:14px; }
+  .recnum{ display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-top:10px; text-align:center; }
+  .recnum div{ background:var(--bg); border-radius:14px; padding:8px 4px; font-size:12px; color:var(--muted); } .recnum b{ display:block; font-size:22px; color:var(--ink); }
+  .recbars{ display:grid; grid-template-columns:repeat(7,1fr); gap:6px; margin-top:14px; text-align:center; font-size:12px; color:var(--muted); }
+  .recbars .b{ height:72px; display:flex; flex-direction:column; justify-content:flex-end; align-items:center; gap:2px; } .recbars i{ display:block; width:70%; min-height:3px; border-radius:6px 6px 3px 3px; background:var(--accent-line); }
+  .recbars .now i{ background:var(--accent); } .recbars .now{ color:var(--atext); font-weight:700; }
+  .chips{ display:flex; flex-wrap:wrap; gap:6px; font-size:14px; color:var(--muted); }
+  .chips span,.chips button{ border:1px solid var(--line); border-radius:999px; background:var(--surface); color:var(--ink); padding:6px 12px; font-family:inherit; font-size:14px; }
+  .chips button{ background:var(--accent-soft); border-color:var(--accent-line); min-height:40px; cursor:pointer; }
+  .mbox .recnote{ font-size:12px; margin:14px 0 0; }
+  @media (max-width:600px){ header h1{ position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); } .misbtn{ margin-left:0; margin-right:auto; padding:0 11px; } }
+  @media (max-width:350px){ .misbtn .lg{ display:none; } }
+  @media (max-height:480px) and (orientation:landscape){
+    body{ grid-template-columns:166px 194px minmax(0,1fr); }
+    #rectoggle{ display:none; } .misbtn{ margin:0; padding:0 10px; } .misbtn .lg{ display:none; } .stars{ padding-left:8px; padding-right:10px; }
+    .mhero{ display:none; } .mbox.tall{ width:min(86vw,480px); padding:14px 18px; } .stkbook{ grid-template-columns:repeat(10,1fr); }
+    .mis{ min-height:52px; } .mis .th{ width:42px; height:42px; } .stkpick{ max-width:320px; margin:0 auto; }
+  }
 </style>
 </head>
 <body>
   <header>
     <img class="face" src="img/f-hero-girl-face.webp" alt="" data-hero="face">
     <h1>글자 <b>따라쓰기</b></h1>
-    <div class="stars" id="stars"></div>
+    <button class="misbtn" id="misbtn"></button>
+    <button class="stars" id="stars"></button>
     <button class="iconbtn" id="settings" title="설정" aria-label="설정"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg></button>
   </header>
 
@@ -361,6 +402,40 @@
     </div>
   </div>
 
+  <!-- 오늘의 미션 -->
+  <div class="modal" id="mismodal">
+    <div class="mbox tall">
+      <img class="mhero" src="img/f-hero-girl-hi.webp" alt="" data-hero="hi">
+      <h3 id="mistitle">오늘의 미션</h3>
+      <p id="missub"></p>
+      <div class="mislist" id="mislist"></div>
+      <div class="mrow"><button class="btn done" id="misgo">시작하기</button><button class="btn" id="misclose">닫기</button></div>
+    </div>
+  </div>
+  <!-- 스티커 -->
+  <div class="modal" id="stkmodal">
+    <div class="mbox tall">
+      <h3 id="stktitle">내 스티커</h3>
+      <p id="stksub"></p>
+      <div class="stkpick" id="stkpick"></div>
+      <div class="stkbook" id="stkbook"></div>
+      <div class="mrow"><button class="btn done" id="stkmore">하나 더 고르기</button><button class="btn" id="stkclose">닫기</button></div>
+    </div>
+  </div>
+  <!-- 부모용 학습 기록 -->
+  <div class="modal" id="recmodal">
+    <div class="mbox tall left">
+      <h3>이번 주 학습 기록</h3>
+      <div class="recnum" id="recnum"></div>
+      <div class="recbars" id="recbars"></div>
+      <h4>조금 더 연습하면 좋아요</h4>
+      <div class="chips" id="recweak"></div>
+      <h4>이번 주에 쓴 것</h4>
+      <div class="chips" id="recdone"></div>
+      <p class="recnote">기록은 이 기기에만 저장돼요. 앱 데이터를 지우면 함께 사라져요.</p>
+      <div class="mrow"><button class="btn done" id="recclose">닫기</button></div>
+    </div>
+  </div>
   <div class="modal" id="agemodal">
     <div class="mbox tall">
       <h3>누구랑 같이 쓸까?</h3>
@@ -371,6 +446,7 @@
         <button class="btn agebtn" data-tier="play">놀이 · 만 3~4세<span>도형·그림 따라그리기</span></button>
         <button class="btn agebtn" data-tier="start">글자 시작 · 만 5~6세<span>자음·모음·숫자·가나다</span></button>
         <button class="btn agebtn" data-tier="write">쓰기 · 만 7~8세<span>받침·영어·받아쓰기</span></button>
+        <button class="btn" id="recopen">학습 기록 보기 (부모님)</button>
         <button class="rectoggle" id="ageall" style="margin:4px auto 0">전체 다 보기</button>
         <div style="font-size:12px;color:var(--muted)">안내 음성은 AI로 만들었어요</div>
         <button class="rectoggle" id="ageclose" style="margin:0 auto;display:none">닫기</button>
@@ -760,6 +836,10 @@ function nameItems(){ const ch=[...childName];
   const it=ch.map(c=>[c,c]);
   if(ch.length>1){ STROKES.name.push(ch.flatMap((c,i)=>HAND.syl(c).map(s=>s.map(([x,y])=>[x+100*i,y])))); it.push([childName,childName]); }
   return it; }
+// 짧은 문장: [전체 문장, 읽기, 그림, [마디, 마디, ...]]
+const sentItems=a=>a.map(([t,e])=>{ const g=t.split('|'), w=g.join(' '); return [w,w,e,g]; });
+let seg=0, segKey=''; // 지금 쓰는 마디
+function curText(){ const s=SETS[mode], it=s.items[idx]; return s.sent?it[3][Math.min(seg,it[3].length-1)]:it[0]; }
 // 숫자 낱말(하나~열, one~ten): 위에 숫자와 그 수만큼의 별, 아래에 낱말
 // 11부터는 구간 버튼으로 나눔: 1~10, 11~20, 10씩 세기(10~100)
 const countItems=(a,from,step,en)=>a.split(',').map((w,i)=>{ const n=from+i*step; return [w,en&&n>9?String(n):w,'⭐',n]; });
@@ -794,6 +874,7 @@ const SETS = {
   ko_nature: wordSet("자연","ko-KR",[["해","☀️"],["달","🌙"],["별","⭐"],["구름","☁️"],["비","🌧️"],["눈","❄️"],["나무","🌳"],["꽃","🌸"],["바위","🪨"],["무지개","🌈"]]),
   ko_weather: wordSet("날씨","ko-KR",[["맑음","☀️"],["비","🌧️"],["눈","❄️"],["구름","☁️"],["바람","🍃"],["번개","🌩️"],["무지개","🌈"],["안개","🌫️"],["더위","🥵"],["추위","🥶"]]),
   ko_feeling: wordSet("감정","ko-KR",[["기쁨","😀"],["슬픔","😢"],["화남","😠"],["놀람","😲"],["졸림","😴"],["사랑","😍"],["무서움","😨"],["부끄럼","😊"],["신남","🤩"],["아픔","🤕"]]),
+  ko_sent:{ label:"문장", lang:"ko-KR", type:'word', sent:true, items:sentItems([["나는|사과가|좋아", "🍎"], ["강아지가|달려요", "🐶"], ["고양이가|자요", "🐱"], ["밥을|먹어요", "🍚"], ["우유를|마셔요", "🥛"], ["버스를|타요", "🚌"], ["해가|떴어요", "☀️"], ["비가|내려요", "🌧️"], ["꽃이|피었어요", "🌸"], ["엄마|사랑해요", "@mom"]]) },
   ko_custom:{ label:"직접 입력", lang:"ko-KR", type:'custom', items:[["사랑","사랑","✏️"]] },
 
   en_animals: wordSet("동물","en-US",[["dog","🐶"],["cat","🐱"],["rabbit","🐰"],["bear","🐻"],["lion","🦁"],["elephant","🐘"],["tiger","🐯"],["monkey","🐵"],["pig","🐷"],["chick","🐤"]]),
@@ -806,6 +887,7 @@ const SETS = {
   en_nature: wordSet("자연","en-US",[["sun","☀️"],["moon","🌙"],["star","⭐"],["cloud","☁️"],["rain","🌧️"],["snow","❄️"],["tree","🌳"],["flower","🌸"],["river","🏞️"],["rainbow","🌈"]]),
   en_weather: wordSet("날씨","en-US",[["sunny","☀️"],["rain","🌧️"],["snow","❄️"],["cloud","☁️"],["wind","🍃"],["thunder","🌩️"],["rainbow","🌈"],["fog","🌫️"],["hot","🥵"],["cold","🥶"]]),
   en_feeling: wordSet("감정","en-US",[["happy","😀"],["sad","😢"],["angry","😠"],["surprised","😲"],["sleepy","😴"],["love","😍"],["scared","😨"],["shy","😊"],["excited","🤩"],["hurt","🤕"]]),
+  en_sent:{ label:"문장", lang:"en-US", type:'word', sent:true, items:sentItems([["I like|apples", "🍎"], ["I see|a cat", "🐱"], ["The dog|can run", "🐶"], ["The fish|can swim", "🐠"], ["I love|my mom", "@mom"], ["It is|sunny", "☀️"], ["I ride|a bus", "🚌"], ["The moon|is big", "🌙"], ["I eat|bread", "🍞"], ["I drink|milk", "🥛"]]) },
   en_custom:{ label:"직접 입력", lang:"en-US", type:'custom', items:[["LOVE","LOVE","✏️"]] }
 };
 
@@ -831,7 +913,7 @@ let tier=null, recOnly=false, strokeThr=0.35, wordThr=0.42, penStrokes=0;
 const TIERS={
   play:{ pen:24, grade:0.30, mode:'ko_shape', rec:{ ko:['ko_name','ko_shape','ko_color','ko_animals','ko_food','ko_family','ko_nature'], en:['en_shape','en_color','en_animals','en_food'] } },
   start:{ pen:18, grade:0.35, mode:'consonant', rec:{ ko:['ko_name','consonant','vowel','ko_num','ko_count','syllable','ko_animals','ko_food','ko_custom'], en:['upper','lower','en_num','en_count','en_animals','en_custom'] } },
-  write:{ pen:14, grade:0.42, mode:'syllable', rec:{ ko:['ko_name','syllable','ko_batchim','consonant','vowel','ko_num','ko_count','ko_color','ko_custom'], en:['upper','lower','en_num','en_count','en_animals','en_food','en_custom'] } }
+  write:{ pen:14, grade:0.42, mode:'syllable', rec:{ ko:['ko_name','syllable','ko_batchim','ko_sent','consonant','vowel','ko_num','ko_count','ko_color','ko_custom'], en:['upper','lower','en_num','en_count','en_sent','en_animals','en_food','en_custom'] } }
 };
 
 const $=id=>document.getElementById(id);
@@ -974,7 +1056,7 @@ const picCache={};
 function drawPic(e,x,y,s,alpha){ const im=picCache[e]||(picCache[e]=Object.assign(new Image(),{src:picSrc(e)}));
   const put=()=>{ ctx.save(); ctx.globalAlpha=alpha||1; ctx.imageSmoothingQuality='high'; ctx.drawImage(im,x-s/2,y-s/2,s,s); ctx.restore(); };
   if(im.complete&&im.naturalWidth) put(); else { const k=lastKey; im.addEventListener('load',()=>{ if(lastKey===k) put(); },{once:true}); } }
-function showStars(){ starsEl.innerHTML=picTag('⭐')+'<span>'+stars+'</span>'; }
+function showStars(){ starsEl.innerHTML=picTag('⭐')+'<span>'+stars+'</span>'; const n=STK?pending():0; starsEl.classList.toggle('new',n>0); starsEl.setAttribute('aria-label','별 '+stars+'개, 내 스티커 보기'+(n?', 고를 스티커가 있어요':'')); }
 
 // ===== 캔버스 =====
 // 그림판 위쪽의 단계 표시·글자 이름이 차지하는 높이
@@ -984,9 +1066,9 @@ function fitCanvas(){ const r=cv.getBoundingClientRect(), dpr=window.devicePixel
   redrawInk(()=>{ cv.width=r.width*dpr; cv.height=r.height*dpr; ctx.setTransform(dpr,0,0,dpr,0,0); drawGuide(); }); }
 function M(p){ return { x:ox+(p[0]/100)*side, y:oy+(p[1]/100)*side }; }
 // 이름 전체 이어 쓰기 칸 수 (한 글자면 1)
-function cols(){ return wordHand() ? wordLay(SETS[mode].items[idx][0]).width/100 : mode==='ko_name' ? [...SETS.ko_name.items[idx][0]].length : 1; }
+function cols(){ return wordHand() ? wordLay(curText()).width/100 : mode==='ko_name' ? [...SETS.ko_name.items[idx][0]].length : 1; }
 // 낱말·직접 입력도 한글·영어·숫자면 손글씨 모양으로
-function wordHand(){ const s=SETS[mode]; return s.type!=='stroke' && /^(?=.*[^ ])[가-힣A-Za-z0-9 ]+$/.test(s.items[idx][0]); }
+function wordHand(){ const s=SETS[mode]; return s.type!=='stroke' && /^(?=.*[^ ])[가-힣A-Za-z0-9 ]+$/.test(curText()); }
 const wordCache={};
 function wordLay(w){ return wordCache[w]||(wordCache[w]=ALPHA.layout(w,HAND.syl)); }
 function wordStrokes(w){ return wordLay(w).S; }
@@ -995,12 +1077,13 @@ function hand(){ return !!SETS[mode].hand || wordHand(); }
 // 안내 글자의 획 굵기 (side 기준 비율)
 function guideW(){ const s=SETS[mode]; if(!hand()) return 0.13*guideWF();
   if(s.isNum) return [0.095,0.085,0.068][String(s.items[idx][0]).length-1];
-  return s.type!=='stroke'||mode==='ko_name'||mode==='syllable' ? (Math.min(...[...s.items[idx][0]].filter(c=>c!==' ').map(c=>ALPHA.isLatin(c)?6.8:HAND.wt(c)))+1.2)/100 : 0.095; }
-function curStrokes(){ if(wordHand()) return wordStrokes(SETS[mode].items[idx][0]); return STROKES[SETS[mode].skey][idx]; }
+  return s.type!=='stroke'||mode==='ko_name'||mode==='syllable' ? (Math.min(...[...curText()].filter(c=>c!==' ').map(c=>ALPHA.isLatin(c)?6.8:HAND.wt(c)))+1.2)/100 : 0.095; }
+function curStrokes(){ if(wordHand()) return wordStrokes(curText()); return STROKES[SETS[mode].skey][idx]; }
 
 function drawGuide(){
   const r=cv.getBoundingClientRect();
   if(!r.width || !r.height) return;
+  if(segKey!==mode+idx){ segKey=mode+idx; seg=0; }
   ctx.fillStyle='#fff'; ctx.fillRect(0,0,r.width,r.height); // 종이색을 직접 칠함(다크모드에서도 흰 종이)
   setNameLabel(); renderSteps();
   const nc=cols(), top=headH(); side=Math.min(r.width*0.94/nc,r.height-top-10); ox=(r.width-side*nc)/2; oy=top+(r.height-top-10-side)/2;
@@ -1008,7 +1091,7 @@ function drawGuide(){
   if(wmEmoji) { const s=Math.min(r.width,r.height)*0.36; drawPic(wmEmoji, r.width-s*0.5-6, r.height-s*0.5-6, s, 0.09); }
   const set=SETS[mode];
   // 단계학습: 글자(획) 세트에서만. 글자가 바뀌면 단계 리셋 + 보기(획순 시범) 자동 재생
-  const key=group+':'+mode+':'+(set.isNum?numDecade:set.count?countPart:'')+':'+idx;
+  const key=group+':'+mode+':'+(set.isNum?numDecade:set.count?countPart:set.sent?seg:'')+':'+idx;
   if(key!==lastKey){
     lastKey=key; curStrokeIdx=0; failCnt=0; hinted=false;
     curStep = (stepOn() && set.type==='stroke') ? 0 : 1;
@@ -1124,13 +1207,19 @@ function drawStrokeGuide(r){
   if(showOrder && set.hand){ if(cols()===1) orderMarks(curStrokes()); return; }
   if(showOrder){ curStrokes().forEach((s,i)=>{ arrow(MG(s[s.length-2]),MG(s[s.length-1])); num(MG(s[0]), i+1); }); }
 }
+// 문장: 그림 아래에 전체 문장을 보여 주고 지금 쓸 마디만 진하게
+function drawSent(r,it){ const s=Math.min(r.height*0.27,r.width*0.4); drawPic(it[2],r.width/2,r.height*0.03+s/2,s);
+  const font=z=>'700 '+z+"px 'Pretendard Variable',Pretendard,'Malgun Gothic',sans-serif"; let fs=Math.min(34,r.height*0.085); ctx.save(); ctx.font=font(fs);
+  const W=ctx.measureText(it[0]).width; if(W>r.width*0.92){ fs*=r.width*0.92/W; ctx.font=font(fs); }
+  ctx.textAlign='left'; ctx.textBaseline='middle'; let x=(r.width-ctx.measureText(it[0]).width)/2; const y=r.height*0.32+fs*0.75;
+  it[3].forEach((g,i)=>{ ctx.fillStyle=i===seg?PAL.tx:i<seg?PAL.ink:PAL.label; ctx.fillText(g,x,y); const w=ctx.measureText(g).width; if(i===seg) ctx.fillRect(x,y+fs*0.62,w,3); x+=w+ctx.measureText(' ').width; }); ctx.restore(); }
 function drawWordGuide(r){ /* word sets: no step mode */
   const set=SETS[mode], it=set.items[idx], word=it[0], emoji=it[2];
   const base=Math.min(r.width,r.height);
   ctx.textAlign='center'; ctx.textBaseline='middle';
   const wy = set.noEmoji ? 0.54 : 0.66;
   if(!set.noEmoji && !(set.type==='custom'&&wordHand())){
-    if(set.count) drawCount(r,it[3]); else drawPic(emoji, r.width/2, r.height*0.25, base*0.4);
+    if(set.count) drawCount(r,it[3]); else if(set.sent) drawSent(r,it); else drawPic(emoji, r.width/2, r.height*0.25, base*0.4);
   }
   if(examMode) return;
   if(wordHand()){ ctx.save(); ctx.lineCap='round'; ctx.lineJoin='round'; ctx.strokeStyle=PAL.guide; ctx.lineWidth=side*guideW();
@@ -1230,7 +1319,7 @@ let penLog=[];
 function sample(P,gap){ const o=[P[0]]; for(let i=1;i<P.length;i++){ const a=P[i-1],b=P[i],n=Math.max(1,Math.ceil(Math.hypot(b.x-a.x,b.y-a.y)/gap));
   for(let k=1;k<=n;k++) o.push({x:a.x+(b.x-a.x)*k/n,y:a.y+(b.y-a.y)*k/n}); } return o; }
 const toUnit=P=>P.map(p=>[(p.x-ox)/side*100,(p.y-oy)/side*100]);
-function handGrade(){ const s=SETS[mode], t=String(s.items[idx][0]);
+function handGrade(){ const s=SETS[mode], t=String(curText());
   const rivals = s.isNum ? (t.length===1?STROKES.digit:null) : (s.type==='stroke'&&mode!=='ko_name' ? STROKES[s.skey] : null);
   return RECOG.judge(penLog.map(toUnit), curStrokes(), rivals, rivals&&t.length===1&&ALPHA.isLatin(t) ? t : ''); }
 // 잠깐 멈췄는데 아직 통과가 아니면, 빠진 획을 노랗게 보여 줌
@@ -1239,7 +1328,7 @@ function planHint(){ clearTimeout(hintT); const k=lastKey; hintT=setTimeout(()=>
   if(drawing||playing||doneItem||lastKey!==k||!penLog.length||!hand()) return;
   const S=curStrokes(); if(penLog.length<Math.max(1,S.length*0.5)) return;
   const m=handGrade(); if(m.pass){ celebrate(); return; }
-  hintN++; let say;
+  hintN++; if(hintN===2) logAdd('m'); let say;
   if(m.flipped && hintN<3){ const keep=hintN; drawGuide(); hintN=keep; ghost(); say='방향이 반대예요. 번호부터 다시 써 볼까요?'; }
   else   if(m.missing.length && m.missing.length<=Math.max(1,S.length/2) && !m.other && hintN<3){
     ctx.save(); ctx.lineCap='round'; ctx.lineJoin='round'; ctx.strokeStyle='#F2A81D'; ctx.globalAlpha=0.55; ctx.lineWidth=side*guideW();
@@ -1303,7 +1392,7 @@ function endDraw(e){ if(!drawing) return; if(e&&e.pointerId!=null&&e.pointerId!=
         curStep=2; setTimeout(()=>drawGuide(), 700);
       } else { drawGuide(); }
     } else {
-      blip(220,0.09,0.045); failCnt++;
+      blip(220,0.09,0.045); failCnt++; if(failCnt===2) logAdd('m');
       if(failCnt>=2 && !hinted){ hinted=true;
         if(!muted) sayAll([['숫자 동그라미에서 시작해서, 화살표를 따라 써 보세요.','ko']]);
       }
@@ -1356,15 +1445,117 @@ $('next').onclick=()=>{ stopDemo(); idx=(idx+1)%SETS[mode].items.length; renderS
 function speak(){ sayAll([itemVoice()]); }
 $('sound').onclick=speak;
 
-function celebrate(){ if(doneItem) return; doneItem=true; stars++; showStars(); save(); fanfare();
+function celebrate(){ if(doneItem) return; doneItem=true;
+  if(SETS[mode].sent && seg<SETS[mode].items[idx][3].length-1){ // 문장의 다음 마디로
+    blip(880,0.12,0.06); const k=lastKey; setTimeout(()=>{ if(lastKey===k && doneItem){ seg++; drawGuide(); } },650); return; }
+  stars++; save(); fanfare(); const hit=itemDone();
   const whole=mode==='ko_name'&&cols()>1, praise=whole?NAME_DONE:PRAISE[Math.random()*PRAISE.length|0];
   yayEl.querySelector('small').textContent=whole?'내 이름을 다 썼어요!':praise;
   yayEl.classList.add('show');
   if(!muted) sayAll(whole||mode==='ko_custom'||mode==='en_custom'?[[praise,'ko']]:[itemVoice(),[praise,'ko']]);
   const m0=mode, i0=idx;
   setTimeout(()=>{ if(mode!==m0 || idx!==i0 || !doneItem) return;
-    idx=(idx+1)%SETS[mode].items.length; renderStrip(); drawGuide(); },whole?3200:2400); }
+    if(!afterPraise(hit)) nextItem(); },whole?3200:2400); }
 $('done').onclick=()=>{ if(playing)return; if(drew) celebrate(); else speak(); };
+
+// ===== 기록 저장(이 기기에만) =====
+const KEEP={ get(k,d){ try{ return JSON.parse(localStorage.getItem(k))||d; }catch(e){ return d; } }, set(k,v){ try{ localStorage.setItem(k,JSON.stringify(v)); }catch(e){} } };
+const dayKey=(d=new Date())=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const dayAgo=n=>{ const d=new Date(); d.setDate(d.getDate()-n); return dayKey(d); };
+// 날짜별 기록: s 별, d 쓴 것, m 어려워한 것, mi 미션을 다 했는지
+let LOG=KEEP.get('trace_log',{});
+function logAdd(kind){ const k=dayKey(), o=LOG[k]||(LOG[k]={s:0,d:{},m:{}}), key=itemKey(mode,curPart(),idx);
+  o[kind][key]=(o[kind][key]||0)+1; if(kind==='d') o.s++;
+  const old=dayAgo(60); Object.keys(LOG).forEach(x=>{ if(x<old) delete LOG[x]; }); KEEP.set('trace_log',LOG); }
+
+// ===== 글자 하나를 가리키는 이름: 탭|구간|번호 =====
+const curPart=()=>SETS[mode].isNum?numDecade:SETS[mode].count?countPart:0;
+const itemKey=(m,p,i)=>m+'|'+p+'|'+i;
+function itemsOf(m,p){ const s=SETS[m]; if(!s) return []; const l=langOf(s); return s.isNum?(l==='ko'?NUM_ITEMS_KO:NUM_ITEMS_EN)[p]||[]:s.count?COUNT[l][p]||[]:s.items; }
+function itemOf(key){ const [m,p,i]=key.split('|'), it=itemsOf(m,+p)[+i]; return it&&{m,p:+p,i:+i,it}; }
+function thumb(key){ const o=itemOf(key); if(!o) return ''; const s=SETS[o.m];
+  if(s.isNum||s.count) return strokeSvg(numStrokes(s.isNum?o.it[0]:String(o.it[3])),40);
+  return s.type==='stroke'?strokeSvg(STROKES[s.skey][o.i],40):picTag(o.it[2]); }
+function jumpTo(key){ const o=itemOf(key); if(!o) return; stopDemo(); hush(); group=langOf(SETS[o.m]); mode=o.m; idx=o.i;
+  if(SETS[o.m].isNum) numDecade=o.p; if(SETS[o.m].count) countPart=o.p;
+  lastKey=''; renderGroups(); buildTabs(); renderStrip(); drawGuide(); }
+// 최근 7일 동안 어려워한 것. 그 뒤로 잘 쓴 만큼 빼 줌
+function weakList(){ const sc={}; for(let n=0;n<7;n++){ const o=LOG[dayAgo(n)]; if(!o) continue;
+    for(const k in o.m) sc[k]=(sc[k]||0)+o.m[k]*2; for(const k in o.d) sc[k]=(sc[k]||0)-o.d[k]; }
+  return Object.keys(sc).filter(k=>sc[k]>=2 && itemOf(k) && !/custom|ko_name/.test(k)).sort((a,b)=>sc[b]-sc[a]); }
+
+// ===== 오늘의 미션 =====
+let MIS=KEEP.get('trace_mission',null), afterDone=false;
+const any=a=>a[Math.random()*a.length|0];
+function pickFrom(sets,max){ const m=any(sets), n=Math.min(max||99,itemsOf(m,0).length); return itemKey(m,0,Math.random()*n|0); }
+function mission(){ if(MIS && MIS.d===dayKey() && MIS.list.every(itemOf)) return MIS;
+  const t=tier||'start', nm=nameSaved?()=>itemKey('ko_name',0,Math.random()*[...childName].length|0):null;
+  const slots={ play:[()=>pickFrom(['ko_shape']),()=>pickFrom(['ko_num'],5),nm||(()=>pickFrom(['ko_shape']))],
+    start:[()=>pickFrom(['consonant','vowel']),()=>pickFrom(['ko_num']),()=>pickFrom(['ko_animals','ko_food','upper'])],
+    write:[()=>pickFrom(['ko_batchim','ko_count']),()=>pickFrom(['en_animals','en_food','en_count']),()=>pickFrom(['ko_sent'])] }[t];
+  const weak=weakList(), list=[];
+  slots.forEach((f,n)=>{ let k=n===0&&weak[0]||f(), c=0; while(list.includes(k)&&c++<30) k=f(); list.push(k); });
+  MIS={ d:dayKey(), list, done:[false,false,false], seen:false }; KEEP.set('trace_mission',MIS); return MIS; }
+function showMission(){ const M=mission(), n=M.done.filter(Boolean).length;
+  $('misbtn').innerHTML='<span class="lg">오늘의 미션</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V4M5 5h12l-2.500 4L17 13H5"/></svg>'+n+'/3';
+  $('misbtn').classList.toggle('all',n===3); $('misbtn').setAttribute('aria-label','오늘의 미션 3개 중 '+n+'개 했어요'); }
+function openMission(why){ const M=mission(), left=M.done.indexOf(false), n=M.done.filter(Boolean).length;
+  $('mistitle').textContent=left<0?'미션을 다 했어요!':n?'잘했어요! '+(3-n)+'개 남았어요':'오늘의 미션';
+  $('missub').textContent=left<0?(pending()?'선물로 스티커를 하나 골라요.':'내일 새 미션이 와요.'):'세 가지를 다 쓰면 스티커를 받아요.';
+  $('mislist').innerHTML=''; M.list.forEach((k,i)=>{ const o=itemOf(k), b=document.createElement('button'); b.className='mis'+(M.done[i]?' ok':'');
+    b.innerHTML='<span class="th">'+thumb(k)+'</span><span class="tx"></span><span class="ck">'+(M.done[i]?picTag('⭐'):'')+'</span>';
+    b.querySelector('.tx').textContent=o.it[0].replace(/^[●▲■★♥◆]$/,o.it[1])+(SETS[o.m].type==='stroke'&&o.m!=='ko_shape'?' 쓰기':'');
+    b.setAttribute('aria-label',b.querySelector('.tx').textContent+(M.done[i]?', 다 했어요':''));
+    b.onclick=()=>{ afterDone=false; $('mismodal').classList.remove('show'); jumpTo(k); }; $('mislist').appendChild(b); });
+  $('misgo').textContent=left>=0?(n?'다음 미션':'시작하기'):'스티커 고르기'; $('misgo').style.display=left<0&&!pending()?'none':'';
+  $('misgo').onclick=()=>{ $('mismodal').classList.remove('show'); if(left>=0){ afterDone=false; jumpTo(M.list[left]); } else openSticker(); };
+  stopDemo(); lastKey=''; $('mismodal').classList.add('show'); M.seen=true; KEEP.set('trace_mission',M);
+  if(!muted && why) sayAll([[left<0?'오늘의 미션을 다 했어요! 스티커를 골라 보세요.':n?'미션 하나 성공! 다음 미션도 해 볼까요?':'오늘의 미션이에요! 세 가지를 써 볼까요?','ko']]); }
+// 하루에 한 번만 먼저 보여 줌
+function greetMission(){ showMission(); if(!mission().seen) openMission(true); }
+// 창을 닫으면: 막 끝낸 뒤라면 다음 글자로, 아니면 쓰던 글자로
+function closeTo(id){ $(id).classList.remove('show'); hush(); if(afterDone){ afterDone=false; nextItem(); } else { lastKey=''; drawGuide(); } }
+function nextItem(){ idx=(idx+1)%SETS[mode].items.length; renderStrip(); drawGuide(); }
+$('misbtn').onclick=()=>{ showMission(); openMission(false); }; $('misclose').onclick=()=>closeTo('mismodal');
+
+// 글자 하나를 끝냈을 때. 미션이었으면 true
+function itemDone(){ logAdd('d'); const M=mission(), k=itemKey(mode,curPart(),idx), i=M.list.findIndex((x,n)=>x===k&&!M.done[n]);
+  if(i>=0){ M.done[i]=true; if(M.done.every(Boolean)){ STK.bonus++; KEEP.set('trace_stickers',STK); LOG[dayKey()].mi=1; KEEP.set('trace_log',LOG); } KEEP.set('trace_mission',M); }
+  showMission(); showStars(); return i>=0; }
+// 칭찬이 끝난 뒤 미션·스티커 창을 열었으면 true
+function afterPraise(hit){ if(!hit && !pending()) return false; yayEl.classList.remove('show'); afterDone=true; if(hit) openMission(true); else openSticker(); return true; }
+
+// ===== 스티커: 별 10개마다, 미션을 다 할 때마다 하나 =====
+const STICKERS=[...'🐶🐱🐰🐻🦁🐘🐯🐵🐷🐤🦕🐠🌸🌳🌈🍓🍉🍌🍎🍕🚗🚌🚲🚀⛵🚁🚆⭐🌙🎒'];
+// 예전부터 모은 별은 세 개까지 선물로 바꿔 줌
+let STK=null;
+function initStickers(){ STK=KEEP.get('trace_stickers',null); if(STK) return; const t=Math.floor(stars/10); STK={own:[],bonus:0,base:t-Math.min(3,t)}; KEEP.set('trace_stickers',STK); }
+function pending(){ return Math.max(0,Math.min(STICKERS.length-STK.own.length, STK.bonus+Math.floor(stars/10)-STK.base-STK.own.length)); }
+function drawBook(fresh){ $('stkbook').innerHTML=''; STICKERS.forEach(e=>{ const d=document.createElement('div'), on=STK.own.includes(e); d.className=on?(e===fresh?'new':''):'no'; d.innerHTML=picTag(e); $('stkbook').appendChild(d); });
+  $('stktitle').textContent='내 스티커 '+STK.own.length+'/'+STICKERS.length;
+  $('stksub').textContent=STK.own.length===STICKERS.length?'스티커를 다 모았어요! 정말 대단해요.':pending()?'아직 고를 스티커가 '+pending()+'개 있어요.':'별 '+(10-stars%10)+'개를 더 모으면 새 스티커를 받아요.';
+  $('stkpick').style.display='none'; $('stkbook').style.display=''; $('stkmore').style.display=pending()?'':'none'; $('stkclose').style.display=''; }
+function openSticker(){ stopDemo(); lastKey=''; $('stkmodal').classList.add('show'); if(!pending()){ drawBook(); return; }
+  $('stktitle').textContent='새 스티커가 생겼어요!'; $('stksub').textContent='마음에 드는 걸 하나 골라요.';
+  const rest=STICKERS.filter(e=>!STK.own.includes(e)).sort(()=>Math.random()-0.5).slice(0,3);
+  $('stkpick').innerHTML=''; rest.forEach(e=>{ const b=document.createElement('button'); b.innerHTML=picTag(e); b.setAttribute('aria-label','스티커 '+e);
+    b.onclick=()=>{ STK.own.push(e); KEEP.set('trace_stickers',STK); fanfare(); showStars(); drawBook(e); if(!muted) sayAll([['스티커를 붙였어요!','ko']]); }; $('stkpick').appendChild(b); });
+  $('stkpick').style.display=''; $('stkbook').style.display='none'; $('stkmore').style.display='none'; $('stkclose').style.display='';
+  if(!muted) sayAll([['새 스티커가 생겼어요! 하나 골라 보세요.','ko']]); }
+$('stars').onclick=openSticker; $('stkmore').onclick=openSticker; $('stkclose').onclick=()=>closeTo('stkmodal');
+
+// ===== 부모용: 이번 주 학습 기록 =====
+function openRecord(){ stopDemo(); lastKey=''; const now=new Date(), wd=(now.getDay()+6)%7, days=[...Array(7)].map((_,i)=>LOG[dayAgo(wd-i)]);
+  const past=days.map((o,i)=>i<=wd&&o||{s:0,d:{},m:{}}), sum=f=>past.reduce((a,o)=>a+f(o),0), top=Math.max(1,...past.map(o=>o.s));
+  $('recnum').innerHTML='<div><b>'+sum(o=>o.s)+'</b>모은 별</div><div><b>'+sum(o=>o.s?1:0)+'일</b>공부한 날</div><div><b>'+sum(o=>o.mi?1:0)+'번</b>미션 완료</div>';
+  $('recbars').innerHTML=past.map((o,i)=>'<div class="'+(i===wd?'now':'')+'"><div class="b">'+(o.s||'')+'<i style="height:'+Math.round(o.s/top*50)+'px"></i></div>'+'월화수목금토일'[i]+'</div>').join('');
+  const label=k=>{ const o=itemOf(k); return o.it[0].replace(/^[●▲■★♥◆]$/,o.it[1]); }, fill=(id,list,empty,tap)=>{ const el=$(id); el.textContent=list.length?'':empty;
+    list.forEach(k=>{ const c=document.createElement(tap?'button':'span'); c.textContent=label(k); if(tap) c.onclick=()=>{ $('recmodal').classList.remove('show'); jumpTo(k); }; el.appendChild(c); }); return el; };
+  fill('recweak',weakList().slice(0,6),'아직 없어요. 여러 번 어려워한 글자가 여기 나와요.',true);
+  const cnt={}; past.forEach(o=>{ for(const k in o.d) cnt[k]=(cnt[k]||0)+o.d[k]; }); const all=Object.keys(cnt).filter(k=>itemOf(k)&&!/custom/.test(k)).sort((a,b)=>cnt[b]-cnt[a]);
+  const el=fill('recdone',all.slice(0,20),'이번 주에는 아직 쓴 글자가 없어요.'); if(all.length>20) el.append(' 외 '+(all.length-20)+'개');
+  $('agemodal').classList.remove('show'); $('recmodal').classList.add('show'); $('recmodal').firstElementChild.scrollTop=0; }
+$('recopen').onclick=openRecord; $('recclose').onclick=()=>closeTo('recmodal');
 
 // ===== 직접 입력 =====
 function openCustom(){ const inp=$('cinput'); inp.value=SETS[mode].items[0][0]||''; $('modal').classList.add('show'); setTimeout(()=>inp.focus(),60); }
@@ -1380,10 +1571,10 @@ function okName(){ const t=$('ninput').value.trim();
   if(!isName(t)){ $('nerr').textContent='완성된 한글로 1~4글자를 넣어주세요'; return; }
   setName(t); nameSaved=true; try{ localStorage.setItem('trace_name',t); }catch(e){}
   $('namemodal').classList.remove('show'); group='ko'; mode='ko_name'; idx=0; lastKey='';
-  renderGroups(); buildTabs(); renderStrip(); drawGuide(); }
+  renderGroups(); buildTabs(); renderStrip(); drawGuide(); greetMission(); }
 $('nok').onclick=okName;
 $('ninput').onkeydown=e=>{ if(e.key==='Enter' && !e.isComposing) okName(); };
-$('ncancel').onclick=()=>{ $('namemodal').classList.remove('show'); lastKey=''; drawGuide(); };
+$('ncancel').onclick=()=>{ $('namemodal').classList.remove('show'); lastKey=''; drawGuide(); greetMission(); };
 
 // ===== 나이 추천 / 추천보기 =====
 function applyTier(t){ tier=t; const T=TIERS[t]; penWidth=T.pen; $('thick').value=penWidth; strokeThr=T.grade; wordThr=Math.min(0.7,T.grade+0.18);
@@ -1400,7 +1591,7 @@ try{ setFriend(localStorage.getItem('trace_friend')); }catch(e){ setFriend('girl
 $('ageclose').onclick=()=>{ $('agemodal').classList.remove('show'); lastKey=''; drawGuide(); };
 function openAge(){ $('ageclose').style.display=tier?'':'none'; $('agemodal').classList.add('show'); }
 $('settings').onclick=openAge;
-document.querySelectorAll('.agebtn').forEach(b=>b.onclick=()=>{ $('agemodal').classList.remove('show'); applyTier(b.dataset.tier); if(!nameSaved) openName(); });
+document.querySelectorAll('.agebtn').forEach(b=>b.onclick=()=>{ $('agemodal').classList.remove('show'); const M=MIS; if(tier!==b.dataset.tier && M && !M.done.some(Boolean)) MIS=null; applyTier(b.dataset.tier); if(!nameSaved) openName(); else greetMission(); });
 $('ageall').onclick=()=>{ $('agemodal').classList.remove('show'); recOnly=false; if(!tier) tier='start';
   $('rectoggle').classList.remove('on'); $('rectoggle').textContent='전체보기'; buildTabs(); renderStrip(); drawGuide(); save(); if(!nameSaved) openName(); };
 $('rectoggle').onclick=()=>{ recOnly=!recOnly; if(recOnly&&!tier) tier='start';
@@ -1417,13 +1608,14 @@ function applyTheme(){ const t=THEMES[themeIdx];
 // ===== 시작 =====
 load();
 try{ const nm=localStorage.getItem('trace_name'); if(nm && isName(nm)){ setName(nm); nameSaved=true; } }catch(e){}
-showStars();
+initStickers(); showStars();
 if(tier && TIERS[tier]){ penWidth=TIERS[tier].pen; $('thick').value=penWidth; strokeThr=TIERS[tier].grade; wordThr=Math.min(0.7,TIERS[tier].grade+0.18);
   if(recOnly){ group=langOf(SETS[TIERS[tier].mode]); mode=TIERS[tier].mode; } }
 if(nameSaved){ group='ko'; mode='ko_name'; }
 $('rectoggle').classList.toggle('on',recOnly); $('rectoggle').textContent=recOnly?'추천만':'전체보기';
 window.addEventListener('resize',fitCanvas);
 if('ResizeObserver' in window) new ResizeObserver(()=>fitCanvas()).observe(cv);
+if(tier && (nameSaved || KEEP.get('trace_nameasked',0))) greetMission(); else showMission(); // 이름을 물어볼 차례면 미션은 그 다음에
 renderGroups(); buildTabs(); renderStrip(); applyTheme(); fitCanvas();
 if(!tier) setTimeout(openAge,400);
 if('serviceWorker' in navigator){ try{ navigator.serviceWorker.register('sw.js').catch(()=>{}); }catch(e){} }
