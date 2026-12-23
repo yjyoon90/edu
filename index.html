@@ -609,7 +609,7 @@ function fit(j,b,straight){
   let[x0,y0,x1,y1]=b;const W=x1-x0,H=y1-y0,m=(x0+x1)/2;
   if(PAIR[j]){const g=Math.max(11.5,W*.16);return[...fit(PAIR[j][0],[x0,y0,m-g/2,y1],true),...fit(PAIR[j][1],[m+g/2,y0,x1,y1],true)]}
   if(j==='ㅇ'){const ry=Math.min(H/2,W/2*1.02),rx=Math.min(W/2,ry*1.55);return[ring(m,(y0+y1)/2,rx,ry)]}
-  if(j==='ㅎ'){const w=Math.min(W,H*1.25),ry=H*.21,rx=Math.min(W/2,ry*1.55);return[[[m-w*.17,y0],[m+w*.17,y0]],[[m-w/2,y0+H*.31],[m+w/2,y0+H*.31]],ring(m,y1-ry,rx,ry)]}
+  if(j==='ㅎ'){const low=H<45,w=Math.min(W,H*(low?1.5:1.25)),ry=H*(low?.225:.21),rx=Math.min(W/2,ry*(low?1.75:1.55));return[[[m-w*.17,y0],[m+w*.17,y0]],[[m-w/2,y0+H*(low?.27:.31)],[m+w/2,y0+H*(low?.27:.31)]],ring(m,y1-ry,rx,ry)]}
   if(j==='ㄴ')return[soft([[x0,y0],[x0+Math.min(5,W*.1),y1],[x1,y1-1.5]],5)];
   if(j==='ㅁ')return[bow([x0,y0],[x0+2.5,y1],0),soft([[x0,y0],[x1,y0],[x1-2.5,y1]],5),[[x0+2.5,y1],[x1-2.5,y1]]];
   if(j==='ㅠ')return[[[x0,y0],[x1,y0]],[[m-W*.15,y0],[m-W*.17,y1]],[[m+W*.15,y0],[m+W*.2,y1]]];
@@ -633,14 +633,16 @@ function fit(j,b,straight){
 }
 // 자모별 묶음으로 돌려줌: [초성, 중성, (받침)]
 function parts(ch){
-  const[c,v,f]=split(ch),up=c==='ㅎ'||c==='ㅊ'; let r=[];
+  const[c,v,f]=split(ch),up=c==='ㅎ'||c==='ㅊ',big=f==='ㅎ'||f==='ㅊ'; let r=[]; // big: 키가 필요한 받침이라 아래 칸을 넓게 줌
   if(TALL.includes(v)){
     const L={ㅣ:[79,79,57],ㅏ:[70,88,55],ㅑ:[70,88,55],ㅓ:[60,80,46],ㅕ:[60,80,46],ㅐ:[64,87,50],ㅒ:[64,87,50],ㅔ:[60,87,46],ㅖ:[60,87,46]}[v];
-    if(f)r=[fit(c,[14,up?6:13,L[2],up?46:43]),fit(v,[L[0],8,L[1],54]),fit(f,f==='ㅇ'?[34,68,80,92]:[27,69,84,92],true)];
+    if(f)r=[fit(c,[14,up?6:big?11:13,L[2],up?46:big?40:43]),fit(v,[L[0],8,L[1],big?49:54]),fit(f,f==='ㅇ'?[34,68,80,92]:big?[27,59,84,95]:[27,69,84,92],true)];
     else r=[fit(c,[12,up?17:25,L[2],up?77:73]),fit(v,[L[0],10,L[1],90])];
   }else if(WIDE.includes(v)){
     const o='ㅗㅛ'.includes(v),st=v!=='ㅡ';
-    if(f)r=[fit(c,[c==='ㅇ'?27:28,up?5:8,c==='ㅇ'?73:72,(o?27:st?32:35)+(up?1:0)],true),fit(v,o?[13,41,87,55]:st?[13,46,87,62]:[13,51,87,51]),fit(f,[f==='ㅇ'?29:25,o?69:st?(f==='ㄴ'?71:74):67,f==='ㅇ'?71:78,92],true)];
+    if(f){const n='ㅅㅈㅊ'.includes(c)?31:28;
+      r=big?[fit(c,[n,up?4:7,100-n,o?27:st?27:31],true),fit(v,o?[13,35,87,47]:st?[13,37,87,52]:[13,44,87,44]),fit(f,[25,o?58:st?63:57,75,95],true)]
+        :[fit(c,[c==='ㅇ'?27:n,up?4:8,c==='ㅇ'?73:100-n,(o?29:st?32:35)+(up?2:0)],true),fit(v,o?[13,up?42:40,87,up?54:53]:st?[13,46,87,62]:[13,51,87,51]),fit(f,[f==='ㅇ'?29:25,o?67:st?(f==='ㄴ'?71:74):67,f==='ㅇ'?71:78,93],true)];}
     else r=[fit(c,[c==='ㅇ'?24:25,up?8:13,c==='ㅇ'?76:75,o?44:st?47:57],true),fit(v,o?[11,58,89,83]:st?[11,62,89,90]:[11,77,89,77])];
   }else{
     const[h,t]=MIX[v],hl=h==='ㅡ',o=h==='ㅗ',X={ㅣ:[82,82,66],ㅏ:[73,90,60],ㅐ:[70,90,57],ㅓ:[84,84,64],ㅔ:[73,89,58]}[t],yb=f?51:69;
@@ -776,13 +778,15 @@ const ALPHA=(()=>{
     if(m[1]!=='C'){ p=[n[0],n[1]]; o.push(p); } else { const a=p; for(let i=1;i<=16;i++){ const t=i/16,u=1-t; o.push([0,1].map(k=>u*u*u*a[k]+3*u*u*t*n[k]+3*u*t*t*n[2+k]+t*t*t*n[4+k])); } p=[n[4],n[5]]; } } return o; }
   const glyph={}; for(const k in SRC) glyph[k]=SRC[k].split('|').map(path);
   const isLatin=c=>c in glyph;
-  // 글자들을 폭에 맞춰 나란히: 한글은 한 칸(100), 영어·숫자는 자기 폭만큼
-  function layout(text,hangul){ let x=0; const S=[]; let prev='';
-    for(const c of text){ if(c===' '){ x+=40; prev=''; continue; }
-      if(!isLatin(c)){ hangul(c).forEach(s=>S.push(s.map(p=>[p[0]+x,p[1]]))); x+=100; prev='h'; continue; }
-      const k=/[A-Z0-9]/.test(c)?58/68:1, G=glyph[c].map(s=>s.map(p=>[p[0]*k,k<1?12+(p[1]-16)*k:p[1]])), X=G.flat().map(p=>p[0]), a=Math.min(...X), b=Math.max(...X);
-      if(prev==='') x+=8; const dx=x-a; G.forEach(s=>S.push(s.map(p=>[p[0]+dx,p[1]]))); x+=b-a+17; prev='l'; }
-    return {S,width:Math.max(x,30)}; }
+  // 글자들을 나란히: 칸이 아니라 실제 획 사이를 일정하게 띄움(한글 18, 영어 17, 띄어쓰기 +22)
+  function layout(text,hangul){ let x=6, ko=false; let S=[];
+    for(const c of text){ if(c===' '){ x+=22; continue; }
+      const h=!isLatin(c), k=!h&&/[A-Z0-9]/.test(c)?58/68:1; ko=ko||h;
+      const G=h?hangul(c):glyph[c].map(s=>s.map(p=>[p[0]*k,k<1?12+(p[1]-16)*k:p[1]])), X=G.flat().map(p=>p[0]), a=Math.min(...X), b=Math.max(...X), dx=x-a;
+      G.forEach(s=>S.push(s.map(p=>[p[0]+dx,p[1]]))); x+=b-a+(h?18:17); }
+    let w=x-12; // 마지막 간격은 빼고 오른쪽 여백만
+    if(ko && w<100){ const d=(100-w)/2; S=S.map(s=>s.map(p=>[p[0]+d,p[1]])); w=100; } // 한 글자는 칸 가운데로
+    return {S,width:Math.max(w,30)}; }
   // 두세 자리 숫자를 한 칸에
   function number(t){ if(t.length===1) return glyph[t]; let x=0; const S=[]; for(const c of t){ const G=glyph[c],X=G.flat().map(p=>p[0]),a=Math.min(...X),b=Math.max(...X); G.forEach(s=>S.push(s.map(p=>[p[0]-a+x,p[1]]))); x+=b-a+18; }
     x-=18; const k=Math.min(1,88/x); return S.map(s=>s.map(p=>[50+(p[0]-x/2)*k,50+(p[1]-50)*k])); }
