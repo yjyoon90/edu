@@ -136,6 +136,7 @@ self.addEventListener('activate', e => {
 self.addEventListener('fetch', e => {
   if (e.request.method !== 'GET') return;
   const url = new URL(e.request.url);
+  if (url.href.startsWith(self.registration.scope + '3d/')) return; // 3D 체험판은 따로 움직임(이 앱의 저장본과 섞이지 않게)
   const isHTML = e.request.mode === 'navigate'
     || url.pathname.endsWith('/')
     || url.pathname.endsWith('index.html');
