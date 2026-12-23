@@ -1,0 +1,6 @@
+voice-ko.js, voice-en.js 의 음성은 사람이 녹음한 것이 아니라 AI로 만든 음성입니다.
+
+모델: Supertonic 3, Copyright (c) 2026 Supertone Inc.
+모델 라이선스: OpenRAIL-M (https://huggingface.co/Supertone/supertonic-3/blob/main/LICENSE)
+이 라이선스는 AI로 만든 콘텐츠임을 밝히지 않고 배포하는 것을 금지합니다.
+앱 시작 화면의 "안내 음성은 AI로 만들었어요" 문구를 지우지 마세요.
