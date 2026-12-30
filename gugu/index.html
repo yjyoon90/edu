@@ -171,12 +171,17 @@ body[data-k=speed] [data-s=play] .steps,body[data-k=speed] #read{ visibility:hid
 @media (min-width:700px) and (orientation:portrait){ #t3 .ops{ grid-template-columns:1fr !important; grid-template-rows:repeat(4,minmax(0,1fr)) !important; } }
 @media (orientation:landscape) and (max-height:480px){ .ptit b{ font-size:15px !important; } }
 @media (orientation:landscape) and (max-aspect-ratio:5/4){ #t3 .praise>img{ flex:0 0 46%; width:46%; min-width:0; } #t3 .praise::before{ left:25%; width:46vw; } #t3 .pbox{ flex:0 0 52%; width:52%; min-width:0; box-sizing:border-box; padding-left:8px; padding-right:24px; margin:0; } #t3 .pbox h2{ font-size:clamp(24px,4vw,44px); } }
+/* 숫자판: 세로는 1~5 / 6~0 옆에 지움, 가로는 전화기처럼 맨 아래 가운데 0, 오른쪽 지움 */
+@media (orientation:portrait){ #t3 .pad:not(.four){ grid-template-columns:repeat(6,1fr); } #t3 .pad:not(.four) button{ min-height:68px; } #t3 .pad .er{ grid-column:6; grid-row:1/3; order:0; font-size:17px; padding:0; } }
+@media (min-width:700px) and (orientation:portrait){ #t3 .pad:not(.four) button{ min-height:104px; } #t3 .pad .er{ font-size:25px; } }
+@media (orientation:landscape){ #t3 .pad .z{ grid-column:2; } #t3 .pad .er{ grid-column:3; } }
+#t3 .pad .er{ background:transparent; box-shadow:inset 0 0 0 2px var(--line); } #t3 .pad .er:disabled{ opacity:.4; }
 </style>
 </head>
 <body class="t3" data-s="start">
 <div id="t3">
   <section data-s="start">
-    <picture class="bgp"><source media="(min-aspect-ratio:7/10)" srcset="img/start_w.webp?v=b4028b73"><img src="img/start_p.webp?v=b4028b73" alt=""></picture>
+    <picture class="bgp"><source media="(min-aspect-ratio:7/10)" srcset="img/start_w.webp?v=5a31b205"><img src="img/start_p.webp?v=5a31b205" alt=""></picture>
     <div class="startbox"><h1>구구단</h1><p>듣고 따라 말하면서 외워요</p><button class="big dark" id="startgo">시작하기</button></div>
   </section>
   <section data-s="pick" class="onb">
@@ -198,7 +203,7 @@ body[data-k=speed] [data-s=play] .steps,body[data-k=speed] #read{ visibility:hid
   <section data-s="main">
     <div class="mtop"><span class="kidface"><img data-kid="" alt=""></span><div class="hey"><h2 id="hey"></h2><p>오늘은 뭘 해 볼까?</p></div><button class="starn" id="stars" aria-label="내 스티커"></button><button class="rnd" data-go="set" data-ic="gear" aria-label="설정"></button></div>
     <button class="mcard" id="mcard"></button>
-    <div class="langs ops"><button data-home="learn"><img src="img/c_learn.webp?v=b4028b73" alt=""><b>단 외우기<small>2단부터 9단까지</small></b></button><button data-home="quiz"><img src="img/c_quiz.webp?v=b4028b73" alt=""><b>섞어 풀기<small>열 문제</small></b></button><button data-home="speed"><img src="img/c_speed.webp?v=b4028b73" alt=""><b>1분 도전<small id="bestn"></small></b></button><button data-home="table"><img src="img/c_table.webp?v=b4028b73" alt=""><b>구구단 표<small>얼마나 외웠나</small></b></button></div>
+    <div class="langs ops"><button data-home="learn"><img src="img/c_learn.webp?v=5a31b205" alt=""><b>단 외우기<small>2단부터 9단까지</small></b></button><button data-home="quiz"><img src="img/c_quiz.webp?v=5a31b205" alt=""><b>섞어 풀기<small>열 문제</small></b></button><button data-home="speed"><img src="img/c_speed.webp?v=5a31b205" alt=""><b>1분 도전<small id="bestn"></small></b></button><button data-home="table"><img src="img/c_table.webp?v=5a31b205" alt=""><b>구구단 표<small>얼마나 외웠나</small></b></button></div>
   </section>
   <section data-s="map">
     <div class="wtop"><button class="rnd" data-go="main" aria-label="뒤로"></button><h2>구구단 섬</h2><span class="starn" id="mapstar"></span></div>
@@ -233,9 +238,9 @@ body[data-k=speed] [data-s=play] .steps,body[data-k=speed] #read{ visibility:hid
   <div class="praise" id="praise"><div class="conf"></div><img data-kid="j" alt=""><div class="pbox"><h2 id="ptitle"></h2><p><img src="../3d/img/star.webp" alt=""><span id="psub"></span></p><button class="big" id="pnext"></button><button class="ghost" id="pmap">섬 지도로 가기</button></div></div>
   <div class="sheetbg" id="sheet"><div class="sheet" role="dialog" aria-modal="true"><div class="shead"><h2 id="shtitle"></h2><button class="rnd" id="shx" data-ic="x" aria-label="닫기"></button></div><div class="shbody" id="shbody"></div></div></div>
 </div>
-<script src="voice.js?v=b4028b73" defer></script>
+<script src="voice.js?v=5a31b205" defer></script>
 <script>// ===== 구구단: 듣고 따라 말하기 → 빈칸 채우기 → 섞어 풀기 =====
-const V='b4028b73', $=id=>document.getElementById(id), q1=s=>document.querySelector(s), qa=s=>[...document.querySelectorAll(s)];
+const V='5a31b205', $=id=>document.getElementById(id), q1=s=>document.querySelector(s), qa=s=>[...document.querySelectorAll(s)];
 const im=n=>'img/'+n+'.webp?v='+V, k3=n=>'../3d/img/'+n+'.webp', emo=e=>'../img/'+[...e].map(c=>c.codePointAt(0).toString(16)).filter(c=>c!=='fe0f').join('-')+'.webp';
 const get=(k,d)=>{ try{ const v=JSON.parse(localStorage.getItem('gugu_'+k)); return v==null?d:v; }catch(e){ return d; } }, put=(k,v)=>{ try{ localStorage.setItem('gugu_'+k,JSON.stringify(v)); }catch(e){} };
 const ICO={ back:'M15 5l-7 7 7 7', gear:'M4 7h9M17 7h3M4 17h3M11 17h9M15 5a2 2 0 1 1 0 4 2 2 0 0 1 0-4M9 15a2 2 0 1 1 0 4 2 2 0 0 1 0-4', x:'M6 6l12 12M18 6L6 18', ear:'M5 9.500v5h3.500L13 18V6L8.500 9.500zM16 9.500a4 4 0 0 1 0 5M18.500 7a7.500 7.500 0 0 1 0 10' };
@@ -391,21 +396,22 @@ function startQuiz(){ closeSheet(); const all=pool().flatMap(a=>[2,3,4,5,6,7,8,9
 function ask(...pre){ document.body.dataset.k=R.kind; P=R.L[R.i]; entry=''; tries=0; lock=false; dots(); drawEq(); drawPad(); if(R.kind!=='speed'){ setSee(see); say(...pre,P.a,'곱하기',P.b,'몇일까요?'); } }
 function dots(){ $('dots').innerHTML=R.kind==='speed'?`<u class="tbar"><i id="tbar"></i></u>`:R.L.map((_,i)=>`<i class="${i<R.i?'ok':i===R.i?'now':''}"></i>`).join(''); }
 $('read').onclick=()=>{ if(!lock&&R.kind!=='speed') say(P.a,'곱하기',P.b,'몇일까요?'); };
-function drawEq(c){ $('eq').innerHTML=`<span>${P.a}</span><span class="o">×</span><span>${P.b}</span><span class="o">=</span><span class="q ${c||''}">${entry===''?'?':entry}</span>`; }
+function drawEq(c){ $('eq').innerHTML=`<span>${P.a}</span><span class="o">×</span><span>${P.b}</span><span class="o">=</span><span class="q ${c||''}">${R.four?(entry===''?'?':entry):entry.padEnd(String(P.ans).length,'?')}</span>`; }  // 물음표 수 = 답의 자릿수
 // 보기 네 개: 같은 단의 이웃한 답을 섞어서 진짜 외웠는지 보이게
 function wrongs(p){ const s=new Set([p.ans]); for(const n of mix([p.a*(p.b+1),p.a*(p.b-1),p.b*(p.a+1),p.b*(p.a-1),p.ans+1,p.ans-1,p.ans+2,p.ans+10])) if(n>0&&n<100&&s.size<4) s.add(n); return [...s].sort((a,b)=>a-b); }
 function drawPad(){ const el=$('pad'); el.innerHTML=''; el.className='pad'+(R.four?' four':''); const add=(t,c,f)=>{ const b=document.createElement('button'); b.textContent=t; b.className=c; b.onclick=f; el.append(b); return b; };
   if(R.four){ wrongs(P).forEach(n=>add(n,'',e=>{ if(lock||e.currentTarget.classList.contains('no')) return; entry=String(n); check(e.currentTarget); })); return; }
-  const key=n=>()=>{ if(lock||entry.length>=2) return; entry=entry==='0'?String(n):entry+n; blip(520+n*30,.06,.04); drawEq(); ok.disabled=false; };
-  for(let n=1;n<10;n++) add(n,'',key(n)); add('지움','er',()=>{ if(lock) return; entry=''; drawEq(); ok.disabled=true; blip(400,.06,.04); }); add(0,'z',key(0)); const ok=add('다 했어','okb',()=>{ if(!lock&&entry!=='') check(); }); ok.disabled=true; }
-addEventListener('keydown',e=>{ if(scr!=='play'||R.four||$('sheet').classList.contains('show')||$('praise').classList.contains('show')) return; const b=/^\d$/.test(e.key)?qa('#pad button').find(b=>b.textContent===e.key):e.key==='Enter'?q1('#pad .okb'):e.key==='Backspace'?q1('#pad .er'):null; if(b){ e.preventDefault(); b.click(); } });
+  // 답의 자릿수만큼 누르면 바로 채점함(다 했어 단추 없음). 눌린 숫자가 잠깐 보인 뒤에 채점
+  const len=String(P.ans).length, key=n=>()=>{ if(lock||entry.length>=len) return; entry+=n; blip(520+n*30,.06,.04); drawEq(); er.disabled=false; if(entry.length===len){ lock=true; const now=P; setTimeout(()=>{ if(P===now&&scr==='play') check(); },200); } };
+  for(let n=1;n<10;n++) add(n,'',key(n)); add(0,'z',key(0)); const er=add('지움','er',()=>{ if(lock) return; entry=''; drawEq(); er.disabled=true; blip(400,.06,.04); }); er.disabled=true; }
+addEventListener('keydown',e=>{ if(scr!=='play'||R.four||$('sheet').classList.contains('show')||$('praise').classList.contains('show')) return; const b=/^\d$/.test(e.key)?qa('#pad button').find(b=>b.textContent===e.key):e.key==='Backspace'?q1('#pad .er'):null; if(b){ e.preventDefault(); b.click(); } });
 qa('[data-see]').forEach(b=>b.onclick=()=>{ if(lock) return; see=b.dataset.see==='1'; blip(600,.06,.04); setSee(see); });
 function setSee(v){ qa('[data-see]').forEach(b=>{ const o=(b.dataset.see==='1')===v; b.classList.toggle('on',o); b.setAttribute('aria-pressed',String(o)); }); q1('#paper').classList.toggle('hidepic',!v); $('pic').innerHTML=''; S=null; if(v){ plates($('pic'),P.a,P.b,true); $('ptip').textContent=R.kind===1&&P.b>1?`${P.a} × ${P.b-1} = ${P.ans-P.a}, 여기에 ${P.a}만큼 더!`:'접시를 눌러서 세어 봐요'; } else $('ptip').textContent=R.kind==='speed'?'':'머릿속으로 외워 봐요'; }
 const cheer=()=>{ const k=$('pkid'); k.classList.remove('yay'); void k.offsetWidth; k.classList.add('yay'); };
 function check(btn){ if(R.kind==='speed') return hitSpeed(btn);
   if(+entry===P.ans){ lock=true; drawEq('good'); if(!tries) R.first++; log(P.a,P.b,!tries); stars++; put('stars',stars); cheer(); [660,880].forEach((f,i)=>setTimeout(()=>blip(f,.14,.06),i*110)); $('ptip').textContent=chant(P.a,P.b); const now=P; let went=false; const on=()=>{ if(went||P!==now||scr!=='play') return; went=true; if(++R.i<R.L.length) ask(); else finish(); }; setTimeout(()=>{ if(P===now&&scr==='play') say(P.a+'x'+P.b,()=>setTimeout(on,350)); },260); setTimeout(on,4500); return; }
   tries++; blip(220,.2,.06); drawEq('bad'); if(btn) btn.classList.add('no'); lock=true; const now=P;
-  setTimeout(()=>{ if(P!==now||scr!=='play') return; entry=''; lock=false; drawEq(); const o=q1('#pad .okb'); if(o) o.disabled=true; setSee(true); if(tries===1){ say('다시 생각해 볼까요?'); return; } $('ptip').textContent='이렇게 외워요: '+chant(P.a,P.b); qa('#pad.four button').forEach(b=>b.classList.toggle('hint',+b.textContent===P.ans)); say(P.a+'x'+P.b); },520); }
+  setTimeout(()=>{ if(P!==now||scr!=='play') return; entry=''; lock=false; drawEq(); const o=q1('#pad .er'); if(o) o.disabled=true; setSee(true); if(tries===1){ say('다시 생각해 볼까요?'); return; } $('ptip').textContent='이렇게 외워요: '+chant(P.a,P.b); qa('#pad.four button').forEach(b=>b.classList.toggle('hint',+b.textContent===P.ans)); say(P.a+'x'+P.b); },520); }
 function finish(){ const n=R.L.length, d=R.dan; if(!d){ praise(R.first===n?'열 문제 모두 한 번에!':'섞어 풀기를 다 했어!',`열 문제 중 ${R.first}개를 한 번에 맞혔어요`,'quiz','정말 잘 외웠어요!'); return; } praise(R.first===n?'아홉 문제 모두 한 번에!':d+'단 '+STEPS[R.kind][0]+' 끝!','별을 아홉 개 받았어요',R.kind,'정말 잘 외웠어요!'); }
 function praise(t,sub,kind,voice){ hush(); const d=R.dan; let full=false; if(d){ const was=fullDan(d), s=[...stepsOf(d)]; s[kind]=1; PROG[d]=s; put('prog',PROG); full=!was&&fullDan(d); } const all0=mission().done.every(Boolean), hit=misDone(kind,d), all=!all0&&mission().done.every(Boolean), gift=pending()>0;
   $('ptitle').textContent=full?d+'단을 다 외웠어!':t; $('psub').textContent=sub; const nd=DANS.find(x=>!fullDan(x));
