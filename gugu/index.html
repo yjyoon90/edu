@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="color-scheme" content="only light">
 <meta name="theme-color" content="#FFF2EA">
-<title>구구단 놀이 - 듣고 따라 외우기</title>
+<title>구구단</title>
 <meta name="description" content="듣고 따라 말하면서 구구단을 외우는 아이용 앱">
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
 <style>@font-face{font-family:'Pret3';src:url(../3d/img/font.woff2) format('woff2');font-weight:45 920;font-display:swap}
@@ -176,8 +176,8 @@ body[data-k=speed] [data-s=play] .steps,body[data-k=speed] #read{ visibility:hid
 <body class="t3" data-s="start">
 <div id="t3">
   <section data-s="start">
-    <picture class="bgp"><source media="(min-aspect-ratio:7/10)" srcset="img/start_w.webp?v=0f059415"><img src="img/start_p.webp?v=0f059415" alt=""></picture>
-    <div class="startbox"><h1>구구단 놀이</h1><p>듣고 따라 말하면서 외워요</p><button class="big dark" id="startgo">시작하기</button></div>
+    <picture class="bgp"><source media="(min-aspect-ratio:7/10)" srcset="img/start_w.webp?v=b4028b73"><img src="img/start_p.webp?v=b4028b73" alt=""></picture>
+    <div class="startbox"><h1>구구단</h1><p>듣고 따라 말하면서 외워요</p><button class="big dark" id="startgo">시작하기</button></div>
   </section>
   <section data-s="pick" class="onb">
     <div class="otop"><button class="rnd" data-go="start" aria-label="뒤로"></button><div class="bar"><i class="on"></i><i></i><i></i></div><span>1 / 3</span></div>
@@ -198,7 +198,7 @@ body[data-k=speed] [data-s=play] .steps,body[data-k=speed] #read{ visibility:hid
   <section data-s="main">
     <div class="mtop"><span class="kidface"><img data-kid="" alt=""></span><div class="hey"><h2 id="hey"></h2><p>오늘은 뭘 해 볼까?</p></div><button class="starn" id="stars" aria-label="내 스티커"></button><button class="rnd" data-go="set" data-ic="gear" aria-label="설정"></button></div>
     <button class="mcard" id="mcard"></button>
-    <div class="langs ops"><button data-home="learn"><img src="img/c_learn.webp?v=0f059415" alt=""><b>단 외우기<small>2단부터 9단까지</small></b></button><button data-home="quiz"><img src="img/c_quiz.webp?v=0f059415" alt=""><b>섞어 풀기<small>열 문제</small></b></button><button data-home="speed"><img src="img/c_speed.webp?v=0f059415" alt=""><b>1분 도전<small id="bestn"></small></b></button><button data-home="table"><img src="img/c_table.webp?v=0f059415" alt=""><b>구구단 표<small>얼마나 외웠나</small></b></button></div>
+    <div class="langs ops"><button data-home="learn"><img src="img/c_learn.webp?v=b4028b73" alt=""><b>단 외우기<small>2단부터 9단까지</small></b></button><button data-home="quiz"><img src="img/c_quiz.webp?v=b4028b73" alt=""><b>섞어 풀기<small>열 문제</small></b></button><button data-home="speed"><img src="img/c_speed.webp?v=b4028b73" alt=""><b>1분 도전<small id="bestn"></small></b></button><button data-home="table"><img src="img/c_table.webp?v=b4028b73" alt=""><b>구구단 표<small>얼마나 외웠나</small></b></button></div>
   </section>
   <section data-s="map">
     <div class="wtop"><button class="rnd" data-go="main" aria-label="뒤로"></button><h2>구구단 섬</h2><span class="starn" id="mapstar"></span></div>
@@ -233,9 +233,9 @@ body[data-k=speed] [data-s=play] .steps,body[data-k=speed] #read{ visibility:hid
   <div class="praise" id="praise"><div class="conf"></div><img data-kid="j" alt=""><div class="pbox"><h2 id="ptitle"></h2><p><img src="../3d/img/star.webp" alt=""><span id="psub"></span></p><button class="big" id="pnext"></button><button class="ghost" id="pmap">섬 지도로 가기</button></div></div>
   <div class="sheetbg" id="sheet"><div class="sheet" role="dialog" aria-modal="true"><div class="shead"><h2 id="shtitle"></h2><button class="rnd" id="shx" data-ic="x" aria-label="닫기"></button></div><div class="shbody" id="shbody"></div></div></div>
 </div>
-<script src="voice.js?v=0f059415" defer></script>
+<script src="voice.js?v=b4028b73" defer></script>
 <script>// ===== 구구단: 듣고 따라 말하기 → 빈칸 채우기 → 섞어 풀기 =====
-const V='0f059415', $=id=>document.getElementById(id), q1=s=>document.querySelector(s), qa=s=>[...document.querySelectorAll(s)];
+const V='b4028b73', $=id=>document.getElementById(id), q1=s=>document.querySelector(s), qa=s=>[...document.querySelectorAll(s)];
 const im=n=>'img/'+n+'.webp?v='+V, k3=n=>'../3d/img/'+n+'.webp', emo=e=>'../img/'+[...e].map(c=>c.codePointAt(0).toString(16)).filter(c=>c!=='fe0f').join('-')+'.webp';
 const get=(k,d)=>{ try{ const v=JSON.parse(localStorage.getItem('gugu_'+k)); return v==null?d:v; }catch(e){ return d; } }, put=(k,v)=>{ try{ localStorage.setItem('gugu_'+k,JSON.stringify(v)); }catch(e){} };
 const ICO={ back:'M15 5l-7 7 7 7', gear:'M4 7h9M17 7h3M4 17h3M11 17h9M15 5a2 2 0 1 1 0 4 2 2 0 0 1 0-4M9 15a2 2 0 1 1 0 4 2 2 0 0 1 0-4', x:'M6 6l12 12M18 6L6 18', ear:'M5 9.500v5h3.500L13 18V6L8.500 9.500zM16 9.500a4 4 0 0 1 0 5M18.500 7a7.500 7.500 0 0 1 0 10' };

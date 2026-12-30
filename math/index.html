@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="color-scheme" content="only light">
 <meta name="theme-color" content="#FFF2EA">
-<title>셈놀이 - 덧셈 뺄셈 곱셈 나눗셈</title>
+<title>셈놀이</title>
 <meta name="description" content="그림을 세면서 덧셈, 뺄셈, 곱셈, 나눗셈을 배우는 아이용 앱">
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
 <style>@font-face{font-family:'Pret3';src:url(../3d/img/font.woff2) format('woff2');font-weight:45 920;font-display:swap}
@@ -145,7 +145,7 @@ body[data-s=play] #t3 [data-s=play]{ display:grid; } #t3 .starn{ color:var(--ink
 <body class="t3" data-s="start">
 <div id="t3">
   <section data-s="start">
-    <picture class="bgp"><source media="(min-aspect-ratio:7/10)" srcset="img/start_w.webp?v=bd7c8eb1"><img src="img/start_p.webp?v=bd7c8eb1" alt=""></picture>
+    <picture class="bgp"><source media="(min-aspect-ratio:7/10)" srcset="img/start_w.webp?v=10cfd9f1"><img src="img/start_p.webp?v=10cfd9f1" alt=""></picture>
     <div class="startbox"><h1>셈놀이</h1><p>그림을 세면서 배우는 더하기 빼기</p><button class="big dark" id="startgo">시작하기</button></div>
   </section>
   <section data-s="pick" class="onb">
@@ -167,7 +167,7 @@ body[data-s=play] #t3 [data-s=play]{ display:grid; } #t3 .starn{ color:var(--ink
   <section data-s="main">
     <div class="mtop"><span class="kidface"><img data-kid="" alt=""></span><div class="hey"><h2 id="hey"></h2><p>오늘은 뭘 해 볼까?</p></div><button class="starn" id="stars" aria-label="내 스티커"></button><button class="rnd" data-go="set" data-ic="gear" aria-label="설정"></button></div>
     <button class="mcard" id="mcard"></button>
-    <div class="langs ops"><button data-op="add"><img src="img/c_add.webp?v=bd7c8eb1" alt=""><b>덧셈<small>모으기</small></b></button><button data-op="sub"><img src="img/c_sub.webp?v=bd7c8eb1" alt=""><b>뺄셈<small>덜어내기</small></b></button><button data-op="mul"><img src="img/c_mul.webp?v=bd7c8eb1" alt=""><b>곱셈<small>묶어 세기</small></b></button><button data-op="div"><img src="img/c_div.webp?v=bd7c8eb1" alt=""><b>나눗셈<small>똑같이 나누기</small></b></button></div>
+    <div class="langs ops"><button data-op="add"><img src="img/c_add.webp?v=10cfd9f1" alt=""><b>덧셈<small>모으기</small></b></button><button data-op="sub"><img src="img/c_sub.webp?v=10cfd9f1" alt=""><b>뺄셈<small>덜어내기</small></b></button><button data-op="mul"><img src="img/c_mul.webp?v=10cfd9f1" alt=""><b>곱셈<small>묶어 세기</small></b></button><button data-op="div"><img src="img/c_div.webp?v=10cfd9f1" alt=""><b>나눗셈<small>똑같이 나누기</small></b></button></div>
   </section>
   <section data-s="map">
     <div class="wtop"><button class="rnd" data-go="main" aria-label="뒤로"></button><h2 id="maptitle"></h2><span class="starn" id="mapstar"></span></div>
@@ -192,9 +192,9 @@ body[data-s=play] #t3 [data-s=play]{ display:grid; } #t3 .starn{ color:var(--ink
   <div class="praise" id="praise"><div class="conf"></div><img data-kid="j" alt=""><div class="pbox"><h2 id="ptitle"></h2><p><img src="../3d/img/star.webp" alt=""><span id="psub"></span></p><button class="big" id="pnext"></button><button class="ghost" id="pmap">섬 지도로 가기</button></div></div>
   <div class="sheetbg" id="sheet"><div class="sheet" role="dialog" aria-modal="true"><div class="shead"><h2 id="shtitle"></h2><button class="rnd" id="shx" data-ic="x" aria-label="닫기"></button></div><div class="shbody" id="shbody"></div></div></div>
 </div>
-<script src="voice.js?v=bd7c8eb1" defer></script>
+<script src="voice.js?v=10cfd9f1" defer></script>
 <script>// ===== 셈놀이: 덧셈 뺄셈 곱셈 나눗셈 =====
-const V='bd7c8eb1', $=id=>document.getElementById(id), q1=s=>document.querySelector(s), qa=s=>[...document.querySelectorAll(s)];
+const V='10cfd9f1', $=id=>document.getElementById(id), q1=s=>document.querySelector(s), qa=s=>[...document.querySelectorAll(s)];
 const im=n=>'img/'+n+'.webp?v='+V, k3=n=>'../3d/img/'+n+'.webp', emo=e=>'../img/'+[...e].map(c=>c.codePointAt(0).toString(16)).filter(c=>c!=='fe0f').join('-')+'.webp';
 const get=(k,d)=>{ try{ const v=JSON.parse(localStorage.getItem('math_'+k)); return v==null?d:v; }catch(e){ return d; } }, put=(k,v)=>{ try{ localStorage.setItem('math_'+k,JSON.stringify(v)); }catch(e){} };
 const ICO={ back:'M15 5l-7 7 7 7', gear:'M4 7h9M17 7h3M4 17h3M11 17h9M15 5a2 2 0 1 1 0 4 2 2 0 0 1 0-4M9 15a2 2 0 1 1 0 4 2 2 0 0 1 0-4', x:'M6 6l12 12M18 6L6 18', ear:'M5 9.500v5h3.500L13 18V6L8.500 9.500zM16 9.500a4 4 0 0 1 0 5M18.500 7a7.500 7.500 0 0 1 0 10' };
