@@ -136,7 +136,11 @@ self.addEventListener('activate', e => {
 self.addEventListener('fetch', e => {
   if (e.request.method !== 'GET') return;
   const url = new URL(e.request.url);
-  if (['3d/', 'math/', 'gugu/'].some(d => url.href.startsWith(self.registration.scope + d))) return; // 3D 체험판은 따로 움직임(이 앱의 저장본과 섞이지 않게)
+  // 같은 주소 아래의 다른 앱(3d, math, gugu …)은 따로 움직이므로 손대지 않음.
+  // 주소 끝에 / 가 없어도(…/edu/math) 통과시켜야 함: 여기서 대신 받아 주면 주소가 바뀐 응답이라 크롬이 열지 않음
+  const rest = url.href.startsWith(self.registration.scope) ? url.pathname.slice(new URL(self.registration.scope).pathname.length) : null;
+  if (e.request.mode === 'navigate' && rest !== '' && rest !== 'index.html') return;
+  if (rest !== null && /^(3d|math|gugu)(\/|$)/.test(rest)) return;
   const isHTML = e.request.mode === 'navigate'
     || url.pathname.endsWith('/')
     || url.pathname.endsWith('index.html');
