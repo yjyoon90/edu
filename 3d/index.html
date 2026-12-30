@@ -218,7 +218,7 @@
   .stkpick .pic{ width:74%; height:auto; }
   .stkbook{ display:grid; grid-template-columns:repeat(5,1fr); gap:6px; }
   .stkbook div{ aspect-ratio:1; border-radius:12px; background:var(--bg); display:flex; align-items:center; justify-content:center; }
-  .stkbook .pic{ width:76%; height:auto; } .stkbook .no .pic{ filter:brightness(0); opacity:.1; }
+  .stkbook .pic{ width:76%; height:auto; } .stkbook .no .pic{ filter:brightness(0) invert(.55); opacity:.5; }
   .stkbook .new{ animation:hop .55s ease-in-out 2; background:#FFE9A0; }
   .mbox.left{ text-align:left; } .mbox.left h3{ text-align:center; } .mbox h4{ margin:16px 0 8px; font-size:14px; }
   .recnum{ display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-top:10px; text-align:center; }
@@ -238,6 +238,9 @@
     .mhero{ display:none; } .mbox.tall{ width:min(86vw,480px); padding:14px 18px; } .stkbook{ grid-template-columns:repeat(10,1fr); }
     .mis{ min-height:52px; } .mis .th{ width:42px; height:42px; } .stkpick{ max-width:320px; margin:0 auto; }
   }
+
+/* 학습 기록: 지난주 넘겨 보기 */
+.wnav{ display:flex; align-items:center; justify-content:space-between; gap:10px; margin:8px 0 0; } .wnav b{ font-size:16px; font-weight:800; text-align:center; } .wnav small{ display:block; font-size:12px; font-weight:600; color:var(--muted); } .wnav button{ flex:none; min-width:76px; min-height:46px; border:0; border-radius:16px; background:var(--bg); color:inherit; font:inherit; font-size:15px; font-weight:700; cursor:pointer; } .wnav small{ white-space:nowrap; } .wnav button:disabled{ opacity:.35; cursor:default; }
 </style>
 <style>@font-face{font-family:'Pret3';src:url(img/font.woff2) format('woff2');font-weight:45 920;font-display:swap}
 :root{ --card:#fff; --r:24px; --pad:clamp(18px,5vw,40px); }
@@ -334,6 +337,8 @@ body[data-s=write] #t3 [data-s=write]{ display:grid; }
   .bgp img{ height:86%; object-position:14% 40%; } #t3 [data-s=start]{ background:#FDDDB0; }
   .startbox{ left:0; right:0; top:auto; bottom:0; transform:none; padding:22px var(--pad) calc(26px + env(safe-area-inset-bottom)); border-radius:36px 36px 0 0; background:#FFF2EA; } .startbox h1{ font-size:clamp(34px,6vw,56px); } .startbox p{ margin:4px 0 16px; }
 }
+
+.t3 .wnav button{ background:var(--card); }
 </style>
 </head>
 <body data-s="start">
@@ -391,7 +396,7 @@ body[data-s=write] #t3 [data-s=write]{ display:grid; }
       <div class="box"><h3>이름</h3><div class="namerow"><input id="sname" maxlength="4" aria-label="아이 이름" autocomplete="off"><button id="snameok">바꾸기</button></div><div class="err" id="serr" role="alert"></div></div>
       <div class="box"><h3>나이</h3><div class="ages" data-ages></div></div>
       <div class="box" data-hand></div><div class="box" data-voice></div>
-      <div class="box"><h3>부모님</h3><button class="line" id="setrec">이번 주 학습 기록 보기</button><p>안내 음성은 AI로 만들었어요. 이름과 기록은 이 기기에만 저장돼요.</p></div>
+      <div class="box"><h3>부모님</h3><button class="line" id="setrec">학습 기록 보기</button><p>안내 음성은 AI로 만들었어요. 이름과 기록은 이 기기에만 저장돼요.</p></div>
     </div>
   </section>
 
@@ -490,12 +495,13 @@ body[data-s=write] #t3 [data-s=write]{ display:grid; }
   <!-- 부모용 학습 기록 -->
   <div class="modal" id="recmodal">
     <div class="mbox tall left">
-      <h3>이번 주 학습 기록</h3>
+      <h3>학습 기록</h3>
+      <div id="recweek"></div>
       <div class="recnum" id="recnum"></div>
       <div class="recbars" id="recbars"></div>
       <h4>조금 더 연습하면 좋아요</h4>
       <div class="chips" id="recweak"></div>
-      <h4>이번 주에 쓴 것</h4>
+      <h4 id="recdoneh">이번 주에 쓴 것</h4>
       <div class="chips" id="recdone"></div>
       <p class="recnote">기록은 이 기기에만 저장돼요. 앱 데이터를 지우면 함께 사라져요.</p>
       <div class="mrow"><button class="btn done" id="recclose">닫기</button></div>
@@ -1549,7 +1555,7 @@ function jumpTo(key){ const o=itemOf(key); if(!o) return; stopDemo(); hush(); gr
   if(SETS[o.m].isNum) numDecade=o.p; if(SETS[o.m].count) countPart=o.p;
   lastKey=''; renderGroups(); buildTabs(); renderStrip(); drawGuide(); }
 // 최근 7일 동안 어려워한 것. 그 뒤로 잘 쓴 만큼 빼 줌
-function weakList(){ const sc={}; for(let n=0;n<7;n++){ const o=LOG[dayAgo(n)]; if(!o) continue;
+function weakList(from=0){ const sc={}; for(let n=0;n<7;n++){ const o=LOG[dayAgo(n+from)]; if(!o) continue;
     for(const k in o.m) sc[k]=(sc[k]||0)+o.m[k]*2; for(const k in o.d) sc[k]=(sc[k]||0)-o.d[k]; }
   return Object.keys(sc).filter(k=>sc[k]>=2 && itemOf(k) && !/custom|ko_name/.test(k)).sort((a,b)=>sc[b]-sc[a]); }
 
@@ -1614,15 +1620,20 @@ function openSticker(){ stopDemo(); lastKey=''; $('stkmodal').classList.add('sho
 $('stars').onclick=openSticker; $('stkmore').onclick=openSticker; $('stkclose').onclick=()=>closeTo('stkmodal');
 
 // ===== 부모용: 이번 주 학습 기록 =====
-function openRecord(){ stopDemo(); lastKey=''; const now=new Date(), wd=(now.getDay()+6)%7, days=[...Array(7)].map((_,i)=>LOG[dayAgo(wd-i)]);
-  const past=days.map((o,i)=>i<=wd&&o||{s:0,d:{},m:{}}), sum=f=>past.reduce((a,o)=>a+f(o),0), top=Math.max(1,...past.map(o=>o.s));
+// 주 넘겨 보기: ago 0 = 이번 주, 1 = 지난주 …. 기록은 60일 동안 남아 있고, 더 오래된 기록이 없으면 단추가 꺼짐
+const weekName=ago=>ago===0?'이번 주':ago===1?'지난주':ago+'주 전';
+function weekNav(ago,open){ const wd=(new Date().getDay()+6)%7, md=k=>{ const [,m,d]=k.split('-'); return +m+'.'+ +d; }, mon=dayAgo(ago*7+wd), el=document.createElement('div'); el.className='wnav';
+  el.innerHTML=`<button>◀ 이전 주</button><b>${weekName(ago)}<small>${md(mon)} ~ ${md(dayAgo(ago*7+wd-6))}</small></b><button>다음 주 ▶</button>`; const [p,n]=el.querySelectorAll('button'); p.disabled=!Object.keys(LOG).some(k=>k<mon); n.disabled=ago===0; p.onclick=()=>open(ago+1); n.onclick=()=>open(ago-1); return el; }
+function openRecord(){ showWeek(0); }
+function showWeek(ago){ stopDemo(); lastKey=''; const now=new Date(), wd=(now.getDay()+6)%7, days=[...Array(7)].map((_,i)=>LOG[dayAgo(ago*7+wd-i)]);
+  const past=days.map((o,i)=>(ago>0||i<=wd)&&o||{s:0,d:{},m:{}}), sum=f=>past.reduce((a,o)=>a+f(o),0), top=Math.max(1,...past.map(o=>o.s));
   $('recnum').innerHTML='<div><b>'+sum(o=>o.s)+'</b>모은 별</div><div><b>'+sum(o=>o.s?1:0)+'일</b>공부한 날</div><div><b>'+sum(o=>o.mi?1:0)+'번</b>미션 완료</div>';
-  $('recbars').innerHTML=past.map((o,i)=>'<div class="'+(i===wd?'now':'')+'"><div class="b">'+(o.s||'')+'<i style="height:'+Math.round(o.s/top*50)+'px"></i></div>'+'월화수목금토일'[i]+'</div>').join('');
+  $('recbars').innerHTML=past.map((o,i)=>'<div class="'+(!ago&&i===wd?'now':'')+'"><div class="b">'+(o.s||'')+'<i style="height:'+Math.round(o.s/top*50)+'px"></i></div>'+'월화수목금토일'[i]+'</div>').join('');
   const label=k=>{ const o=itemOf(k); return o.it[0].replace(/^[●▲■★♥◆]$/,o.it[1]); }, fill=(id,list,empty,tap)=>{ const el=$(id); el.textContent=list.length?'':empty;
     list.forEach(k=>{ const c=document.createElement(tap?'button':'span'); c.textContent=label(k); if(tap) c.onclick=()=>{ $('recmodal').classList.remove('show'); jumpTo(k); }; el.appendChild(c); }); return el; };
-  fill('recweak',weakList().slice(0,6),'아직 없어요. 여러 번 어려워한 글자가 여기 나와요.',true);
+  fill('recweak',weakList(ago?ago*7+wd-6:0).slice(0,6),ago?'이 주에는 어려워한 글자가 없어요.':'아직 없어요. 여러 번 어려워한 글자가 여기 나와요.',true);
   const cnt={}; past.forEach(o=>{ for(const k in o.d) cnt[k]=(cnt[k]||0)+o.d[k]; }); const all=Object.keys(cnt).filter(k=>itemOf(k)&&!/custom/.test(k)).sort((a,b)=>cnt[b]-cnt[a]);
-  const el=fill('recdone',all.slice(0,20),'이번 주에는 아직 쓴 글자가 없어요.'); if(all.length>20) el.append(' 외 '+(all.length-20)+'개');
+  const el=fill('recdone',all.slice(0,20),ago?'이 주에는 쓴 글자가 없어요.':'이번 주에는 아직 쓴 글자가 없어요.'); $('recweek').replaceChildren(weekNav(ago,showWeek)); $('recdoneh').textContent=weekName(ago)+'에 쓴 것'; if(all.length>20) el.append(' 외 '+(all.length-20)+'개');
   $('agemodal').classList.remove('show'); $('recmodal').classList.add('show'); $('recmodal').firstElementChild.scrollTop=0; }
 $('recopen').onclick=openRecord; $('recclose').onclick=()=>closeTo('recmodal');
 
@@ -1694,7 +1705,7 @@ renderGroups(); buildTabs(); renderStrip(); applyTheme(); fitCanvas();
 
 <script>
 // ===== 3D 체험판 화면 (글자 인식·음성·미션은 원래 앱 코드를 그대로 씀) =====
-const V3='08c93180', q3=s=>document.querySelector(s), qa=s=>[...document.querySelectorAll(s)], im3=n=>'img/'+n+'.webp?v='+V3;
+const V3='59a3f0ef', q3=s=>document.querySelector(s), qa=s=>[...document.querySelectorAll(s)], im3=n=>'img/'+n+'.webp?v='+V3;
 const ICO={ back:'M15 5l-7 7 7 7', prev:'M15 5l-7 7 7 7', gear:'M4 7h9M17 7h3M4 17h3M11 17h9M15 5a2 2 0 1 1 0 4 2 2 0 0 1 0-4M9 15a2 2 0 1 1 0 4 2 2 0 0 1 0-4', pen:'M5 19l1-4L16 5l3 3L9 18zM14 7l3 3', x:'M6 6l12 12M18 6L6 18', ear:'M5 9.500v5h3.500L13 18V6L8.500 9.500zM16 9.500a4 4 0 0 1 0 5M18.500 7a7.500 7.500 0 0 1 0 10', wipe:'M8.500 18.500l-4-4a1.500 1.500 0 0 1 0-2l7-7a1.500 1.500 0 0 1 2 0l5 5a1.500 1.500 0 0 1 0 2l-6 6zM8.500 9l6.500 6.500M12 19h7.500', ok:'M5 12.500l4.500 4.500L19 7.500' };
 const svg3=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${ICO[k]}"/></svg>`;
 const put3=(k,v)=>{ try{ localStorage.setItem(k,v); }catch(e){} }, get3=k=>{ try{ return localStorage.getItem(k); }catch(e){ return null; } };

@@ -103,6 +103,8 @@ body[data-s=write] #t3 [data-s=write]{ display:grid; }
   .bgp img{ height:86%; object-position:14% 40%; } #t3 [data-s=start]{ background:#FDDDB0; }
   .startbox{ left:0; right:0; top:auto; bottom:0; transform:none; padding:22px var(--pad) calc(26px + env(safe-area-inset-bottom)); border-radius:36px 36px 0 0; background:#FFF2EA; } .startbox h1{ font-size:clamp(34px,6vw,56px); } .startbox p{ margin:4px 0 16px; }
 }
+
+.t3 .wnav button{ background:var(--card); }
 /* 셈놀이 전용 */
 *{ box-sizing:border-box; -webkit-tap-highlight-color:transparent; } html,body{ margin:0; height:100%; overflow:hidden; overscroll-behavior:none; } body{ user-select:none; -webkit-user-select:none; touch-action:manipulation; color-scheme:only light; } .t3 input{ user-select:text; -webkit-user-select:text; }
 @keyframes hop{ 0%,100%{ transform:none; } 45%{ transform:translateY(-14px); } }
@@ -123,7 +125,7 @@ body[data-s=play] #t3 [data-s=play]{ display:grid; } #t3 .starn{ color:var(--ink
 .pad.four{ grid-template-columns:repeat(4,1fr); } #t3 .pad.four button{ min-height:96px; font-size:46px; border-radius:26px; } #t3 .pad.four .no{ opacity:.3; } #t3 .pad.four .hint{ box-shadow:inset 0 0 0 5px var(--accent); }
 .shbody{ overflow-y:auto; margin-top:12px; } .shbody>p{ font-size:16px; font-weight:500; color:var(--muted); line-height:1.5; margin-bottom:14px; }
 #t3 .misr{ display:flex; align-items:center; gap:14px; width:100%; min-height:82px; padding:8px 18px 8px 10px; margin-bottom:10px; border-radius:24px; background:var(--card); font-size:19px; font-weight:800; text-align:left; } .misr img{ width:66px; } .misr span{ flex:1; } .misr small{ display:block; font-size:15px; font-weight:600; color:var(--muted); } #t3 .misr.ok{ background:var(--accent-soft); } .misr .st{ width:36px; } .misr .ring{ width:30px; height:30px; border-radius:50%; border:3px dashed var(--accent-line); }
-.book{ display:grid; grid-template-columns:repeat(auto-fill,minmax(68px,1fr)); gap:10px; } .book div{ aspect-ratio:1; border-radius:20px; background:var(--card); padding:10px; } .book img{ width:100%; height:100%; object-fit:contain; } .book .no img{ filter:grayscale(1) opacity(.16); } .book .new{ box-shadow:0 0 0 4px var(--accent); }
+.book{ display:grid; grid-template-columns:repeat(auto-fill,minmax(68px,1fr)); gap:10px; } .book div{ aspect-ratio:1; border-radius:20px; background:var(--card); padding:10px; } .book img{ width:100%; height:100%; object-fit:contain; } .book .no img{ filter:brightness(0) invert(.55); opacity:.5; } .book .new{ box-shadow:0 0 0 4px var(--accent); }
 .three{ display:grid; grid-template-columns:1fr 1fr 1fr; gap:12px; } #t3 .three button{ aspect-ratio:1; border-radius:28px; background:var(--card); padding:16%; } .three button img{ width:100%; }
 .rec3{ display:grid; grid-template-columns:repeat(3,1fr); gap:10px; } .rec3 div{ background:var(--card); border-radius:20px; padding:14px 6px; text-align:center; font-size:15px; font-weight:600; color:var(--muted); } .rec3 b{ display:block; font-size:27px; font-weight:850; color:var(--ink); }
 .bars{ display:flex; gap:8px; align-items:flex-end; height:130px; margin:16px 0 4px; } .bars div{ flex:1; text-align:center; font-size:14px; font-weight:600; color:var(--muted); } .bars i{ display:block; margin:3px auto 6px; width:70%; border-radius:8px; background:var(--accent-line); min-height:4px; } .bars .now i{ background:var(--accent); }
@@ -140,12 +142,21 @@ body[data-s=play] #t3 [data-s=play]{ display:grid; } #t3 .starn{ color:var(--ink
 @media (min-aspect-ratio:7/10) and (max-aspect-ratio:27/20){ .ops{ grid-template:1fr 1fr / 1fr 1fr !important; } }
 @media (orientation:portrait) and (max-width:600px){ .ops{ grid-template:repeat(4,1fr) / 1fr; gap:10px; } .ops img{ width:84% !important; -webkit-mask-image:linear-gradient(90deg,#000 82%,transparent); mask-image:linear-gradient(90deg,#000 82%,transparent); } .t3 .ops img{ object-position:50% 47%; } #t3 .ops [data-op=add]{ background:#FFC58F; } #t3 .ops [data-op=sub]{ background:#FFE7A3; } #t3 .ops [data-op=mul]{ background:#DAC9FA; } #t3 .ops [data-op=div]{ background:#FFC2CB; } .t3 .ops b{ left:auto; right:12px; bottom:50%; transform:translateY(50%); padding:9px 16px; text-align:center; } }
 @media (orientation:portrait) and (max-height:700px){ #t3 .pad button{ min-height:48px; } #t3 .pad.four button{ min-height:78px; } .paper{ padding-top:10px; } .eq{ --eq:clamp(40px,12vw,56px); } }
+/* 숫자판: 세로는 1~5 / 6~0 옆에 지움, 가로는 전화기처럼 맨 아래 가운데 0, 오른쪽 지움 */
+@media (orientation:portrait){ #t3 .pad:not(.four){ grid-template-columns:repeat(6,1fr); } #t3 .pad:not(.four) button{ min-height:68px; } #t3 .pad .er{ grid-column:6; grid-row:1/3; order:0; font-size:17px; padding:0; } }
+@media (min-width:700px) and (orientation:portrait){ #t3 .pad:not(.four) button{ min-height:104px; } #t3 .pad .er{ font-size:25px; } }
+@media (orientation:landscape){ #t3 .pad .z{ grid-column:2; } #t3 .pad .er{ grid-column:3; } }
+#t3 .pad .er{ background:transparent; box-shadow:inset 0 0 0 2px var(--line); } #t3 .pad .er:disabled{ opacity:.4; }
+
+/* 학습 기록: 지난주 넘겨 보기 */
+.wnav{ display:flex; align-items:center; justify-content:space-between; gap:10px; margin:0 0 14px; } .wnav b{ font-size:18px; font-weight:800; text-align:center; } .wnav small{ display:block; font-size:14px; font-weight:600; color:var(--muted); } .wnav button{ flex:none; min-width:92px; min-height:46px; border:0; border-radius:16px; background:var(--card); color:inherit; font:inherit; font-size:15px; font-weight:700; cursor:pointer; } .wnav button:disabled{ opacity:.35; cursor:default; }
+#t3 .wnav button{ background:var(--card); padding:0 10px; } .wnav small{ white-space:nowrap; }
 </style>
 </head>
 <body class="t3" data-s="start">
 <div id="t3">
   <section data-s="start">
-    <picture class="bgp"><source media="(min-aspect-ratio:7/10)" srcset="img/start_w.webp?v=10cfd9f1"><img src="img/start_p.webp?v=10cfd9f1" alt=""></picture>
+    <picture class="bgp"><source media="(min-aspect-ratio:7/10)" srcset="img/start_w.webp?v=25774d21"><img src="img/start_p.webp?v=25774d21" alt=""></picture>
     <div class="startbox"><h1>셈놀이</h1><p>그림을 세면서 배우는 더하기 빼기</p><button class="big dark" id="startgo">시작하기</button></div>
   </section>
   <section data-s="pick" class="onb">
@@ -162,12 +173,12 @@ body[data-s=play] #t3 [data-s=play]{ display:grid; } #t3 .starn{ color:var(--ink
   <section data-s="ready" class="onb">
     <div class="otop"><button class="rnd" data-go="who" aria-label="뒤로"></button><div class="bar"><i class="on"></i><i class="on"></i><i class="on"></i></div><span>3 / 3</span></div>
     <div class="obody two"><div class="hi"><h2>거의 다 됐어요!</h2><img data-kid="j" alt=""></div>
-      <div class="col"><div class="box" data-hand></div><div class="box" data-voice></div><button class="big" id="readygo">시작하기</button></div></div>
+      <div class="col"><div class="box" data-voice></div><button class="big" id="readygo">시작하기</button></div></div>
   </section>
   <section data-s="main">
     <div class="mtop"><span class="kidface"><img data-kid="" alt=""></span><div class="hey"><h2 id="hey"></h2><p>오늘은 뭘 해 볼까?</p></div><button class="starn" id="stars" aria-label="내 스티커"></button><button class="rnd" data-go="set" data-ic="gear" aria-label="설정"></button></div>
     <button class="mcard" id="mcard"></button>
-    <div class="langs ops"><button data-op="add"><img src="img/c_add.webp?v=10cfd9f1" alt=""><b>덧셈<small>모으기</small></b></button><button data-op="sub"><img src="img/c_sub.webp?v=10cfd9f1" alt=""><b>뺄셈<small>덜어내기</small></b></button><button data-op="mul"><img src="img/c_mul.webp?v=10cfd9f1" alt=""><b>곱셈<small>묶어 세기</small></b></button><button data-op="div"><img src="img/c_div.webp?v=10cfd9f1" alt=""><b>나눗셈<small>똑같이 나누기</small></b></button></div>
+    <div class="langs ops"><button data-op="add"><img src="img/c_add.webp?v=25774d21" alt=""><b>덧셈<small>모으기</small></b></button><button data-op="sub"><img src="img/c_sub.webp?v=25774d21" alt=""><b>뺄셈<small>덜어내기</small></b></button><button data-op="mul"><img src="img/c_mul.webp?v=25774d21" alt=""><b>곱셈<small>묶어 세기</small></b></button><button data-op="div"><img src="img/c_div.webp?v=25774d21" alt=""><b>나눗셈<small>똑같이 나누기</small></b></button></div>
   </section>
   <section data-s="map">
     <div class="wtop"><button class="rnd" data-go="main" aria-label="뒤로"></button><h2 id="maptitle"></h2><span class="starn" id="mapstar"></span></div>
@@ -186,15 +197,15 @@ body[data-s=play] #t3 [data-s=play]{ display:grid; } #t3 .starn{ color:var(--ink
       <div class="box"><h3>이름</h3><div class="namerow"><input id="sname" maxlength="4" aria-label="아이 이름" autocomplete="off"><button id="snameok">바꾸기</button></div><div class="err" id="serr" role="alert"></div></div>
       <div class="box"><h3>나이</h3><div class="ages" data-ages></div></div>
       <div class="box" data-hand></div><div class="box" data-voice></div>
-      <div class="box"><h3>부모님</h3><button class="line" id="setrec">이번 주 학습 기록 보기</button><p>안내 음성은 AI로 만들었어요. 이름과 기록은 이 기기에만 저장돼요.</p></div>
+      <div class="box"><h3>부모님</h3><button class="line" id="setrec">학습 기록 보기</button><p>안내 음성은 AI로 만들었어요. 이름과 기록은 이 기기에만 저장돼요.</p></div>
     </div>
   </section>
   <div class="praise" id="praise"><div class="conf"></div><img data-kid="j" alt=""><div class="pbox"><h2 id="ptitle"></h2><p><img src="../3d/img/star.webp" alt=""><span id="psub"></span></p><button class="big" id="pnext"></button><button class="ghost" id="pmap">섬 지도로 가기</button></div></div>
   <div class="sheetbg" id="sheet"><div class="sheet" role="dialog" aria-modal="true"><div class="shead"><h2 id="shtitle"></h2><button class="rnd" id="shx" data-ic="x" aria-label="닫기"></button></div><div class="shbody" id="shbody"></div></div></div>
 </div>
-<script src="voice.js?v=10cfd9f1" defer></script>
+<script src="voice.js?v=25774d21" defer></script>
 <script>// ===== 셈놀이: 덧셈 뺄셈 곱셈 나눗셈 =====
-const V='10cfd9f1', $=id=>document.getElementById(id), q1=s=>document.querySelector(s), qa=s=>[...document.querySelectorAll(s)];
+const V='25774d21', $=id=>document.getElementById(id), q1=s=>document.querySelector(s), qa=s=>[...document.querySelectorAll(s)];
 const im=n=>'img/'+n+'.webp?v='+V, k3=n=>'../3d/img/'+n+'.webp', emo=e=>'../img/'+[...e].map(c=>c.codePointAt(0).toString(16)).filter(c=>c!=='fe0f').join('-')+'.webp';
 const get=(k,d)=>{ try{ const v=JSON.parse(localStorage.getItem('math_'+k)); return v==null?d:v; }catch(e){ return d; } }, put=(k,v)=>{ try{ localStorage.setItem('math_'+k,JSON.stringify(v)); }catch(e){} };
 const ICO={ back:'M15 5l-7 7 7 7', gear:'M4 7h9M17 7h3M4 17h3M11 17h9M15 5a2 2 0 1 1 0 4 2 2 0 0 1 0-4M9 15a2 2 0 1 1 0 4 2 2 0 0 1 0-4', x:'M6 6l12 12M18 6L6 18', ear:'M5 9.500v5h3.500L13 18V6L8.500 9.500zM16 9.500a4 4 0 0 1 0 5M18.500 7a7.500 7.500 0 0 1 0 10' };
@@ -318,11 +329,16 @@ $('shx').onclick=closeSheet; $('sheet').onclick=e=>{ if(e.target.id==='sheet') c
 
 // ----- 학습 기록 -----
 function log(p,ok){ const k=dayKey(), o=LOG[k]||(LOG[k]={}), t=o[p.kind]||(o[p.kind]=[0,0]); t[0]++; if(ok) t[1]++; else { const w=o.w||(o.w={}), s=text(p); w[s]=(w[s]||0)+1; } const old=dayAgo(60); Object.keys(LOG).forEach(x=>{ if(x<old) delete LOG[x]; }); put('log',LOG); }
-$('setrec').onclick=()=>{ openSheet('이번 주 학습 기록'); const wd=(new Date().getDay()+6)%7, days=[...Array(7)].map((_,i)=>i<=wd&&LOG[dayAgo(wd-i)]||{}), K=Object.keys(OPS), nOf=d=>K.reduce((a,k)=>a+(d[k]?d[k][0]:0),0), tot=days.reduce((a,d)=>a+nOf(d),0), okn=days.reduce((a,d)=>a+K.reduce((b,k)=>b+(d[k]?d[k][1]:0),0),0), top=Math.max(1,...days.map(nOf));
+// 주 넘겨 보기: ago 0 = 이번 주, 1 = 지난주 …. 기록은 60일 동안 남아 있고, 더 오래된 기록이 없으면 단추가 꺼짐
+const weekName=ago=>ago===0?'이번 주':ago===1?'지난주':ago+'주 전';
+function weekNav(ago,open){ const wd=(new Date().getDay()+6)%7, md=k=>{ const [,m,d]=k.split('-'); return +m+'.'+ +d; }, mon=dayAgo(ago*7+wd), el=document.createElement('div'); el.className='wnav';
+  el.innerHTML=`<button>◀ 이전 주</button><b>${weekName(ago)}<small>${md(mon)} ~ ${md(dayAgo(ago*7+wd-6))}</small></b><button>다음 주 ▶</button>`; const [p,n]=el.querySelectorAll('button'); p.disabled=!Object.keys(LOG).some(k=>k<mon); n.disabled=ago===0; p.onclick=()=>open(ago+1); n.onclick=()=>open(ago-1); return el; }
+$('setrec').onclick=()=>openRec(0);
+function openRec(ago){ openSheet('학습 기록'); const wd=(new Date().getDay()+6)%7, days=[...Array(7)].map((_,i)=>(ago>0||i<=wd)&&LOG[dayAgo(ago*7+wd-i)]||{}), K=Object.keys(OPS), nOf=d=>K.reduce((a,k)=>a+(d[k]?d[k][0]:0),0), tot=days.reduce((a,d)=>a+nOf(d),0), okn=days.reduce((a,d)=>a+K.reduce((b,k)=>b+(d[k]?d[k][1]:0),0),0), top=Math.max(1,...days.map(nOf));
   const w={}; days.forEach(d=>{ for(const s in d.w||{}) w[s]=(w[s]||0)+d.w[s]; }); const weak=Object.entries(w).sort((a,b)=>b[1]-a[1]).slice(0,8);
-  $('shbody').innerHTML=`<div class="rec3"><div><b>${tot}</b>푼 문제</div><div><b>${days.filter(nOf).length}일</b>공부한 날</div><div><b>${tot?Math.round(okn/tot*100)+'%':'-'}</b>한 번에 맞힘</div></div><div class="bars">${days.map((d,i)=>`<div class="${i===wd?'now':''}">${nOf(d)||''}<i style="height:${Math.round(nOf(d)/top*78)}px"></i>${'월화수목금토일'[i]}</div>`).join('')}</div>`
+  $('shbody').innerHTML=`<div class="rec3"><div><b>${tot}</b>푼 문제</div><div><b>${days.filter(nOf).length}일</b>공부한 날</div><div><b>${tot?Math.round(okn/tot*100)+'%':'-'}</b>한 번에 맞힘</div></div><div class="bars">${days.map((d,i)=>`<div class="${!ago&&i===wd?'now':''}">${nOf(d)||''}<i style="height:${Math.round(nOf(d)/top*78)}px"></i>${'월화수목금토일'[i]}</div>`).join('')}</div>`
    +K.map(k=>{ const n=days.reduce((a,d)=>a+(d[k]?d[k][0]:0),0), o=days.reduce((a,d)=>a+(d[k]?d[k][1]:0),0); return n?`<div class="oprow">${opName(k)}<u><i style="width:${o/n*100}%"></i></u><em>${n}문제 중 ${o}</em></div>`:''; }).join('')
-   +`<h3>조금 더 연습하면 좋아요</h3>${weak.length?'<div class="weak">'+weak.map(([s])=>`<span>${s}</span>`).join('')+'</div>':'<p>아직 없어요. 처음에 틀린 문제가 여기에 모여요.</p>'}`; };
+   +`<h3>조금 더 연습하면 좋아요</h3>${weak.length?'<div class="weak">'+weak.map(([s])=>`<span>${s}</span>`).join('')+'</div>':ago?'<p>이 주에는 틀린 문제가 없어요.</p>':'<p>아직 없어요. 처음에 틀린 문제가 여기에 모여요.</p>'}`; $('shbody').prepend(weekNav(ago,openRec)); }
 
 // ===== 섬 지도 =====
 function drawMap(){ if(scr!=='map') return; $('maptitle').textContent=OPS[op].name+' 섬'; $('mapstar').innerHTML=starTag(); const sea=$('sea'), box=$('isles'), W=sea.clientWidth, H=sea.clientHeight, L=OPS[op].isles, here=hereNow(op), wide=W>H*1.05; if(!W) return;
@@ -345,16 +361,17 @@ function startRound(id){ closeSheet(); const x=isleOf(id); op=x.op; LAST[op]=id;
 function ask(){ stopShow(); P=R.L[R.i]; entry=''; tries=0; lock=false; $('dots').innerHTML=R.L.map((_,i)=>`<i class="${i<R.i?'ok':i===R.i?'now':''}"></i>`).join(''); drawEq(); drawPad(); setSee(see); readQ(); }
 function readQ(){ const o={'+':'더하기','−':'빼기','×':'곱하기','÷':'나누기'}[P.op]; if(P.form==='miss') say(P.a,'더하기','얼마를 더하면 될까요?',10); else say(P.a,o,P.b,'몇일까요?'); }
 $('read').onclick=()=>{ if(!lock) readQ(); };
-function drawEq(cls){ const q=`<span class="q ${cls||''}">${entry===''?'?':entry}</span>`; $('eq').innerHTML=P.form==='miss'?`<span>${P.a}</span><span class="o">+</span>${q}<span class="o">=</span><span>10</span>`:`<span>${P.a}</span><span class="o">${P.op}</span><span>${P.b}</span><span class="o">=</span>${q}`; }
+function drawEq(cls){ const q=`<span class="q ${cls||''}">${R.opt.four?(entry===''?'?':entry):entry.padEnd(String(P.ans).length,'?')}</span>`; $('eq').innerHTML=P.form==='miss'?`<span>${P.a}</span><span class="o">+</span>${q}<span class="o">=</span><span>10</span>`:`<span>${P.a}</span><span class="o">${P.op}</span><span>${P.b}</span><span class="o">=</span>${q}`; }
 function drawPad(){ const el=$('pad'); el.innerHTML=''; el.className='pad'+(R.opt.four?' four':''); const mk=(t,c,f)=>{ const b=document.createElement('button'); b.textContent=t; b.className=c; b.onclick=f; el.append(b); return b; };
   if(R.opt.four){ const s=new Set([P.ans]); for(const d of mix([1,-1,2,-2,3,4])) if(P.ans+d>=0&&s.size<4) s.add(P.ans+d); [...s].sort((a,b)=>a-b).forEach(n=>mk(n,'',e=>{ if(lock||e.currentTarget.classList.contains('no')) return; entry=String(n); check(e.currentTarget); })); return; }
-  const key=n=>()=>{ if(lock||entry.length>=2) return; entry=entry==='0'?String(n):entry+n; blip(520+n*30,.06,.04); drawEq(); ok.disabled=false; };
-  for(let n=1;n<10;n++) mk(n,'',key(n)); mk('지움','er',()=>{ if(lock) return; entry=''; drawEq(); ok.disabled=true; blip(400,.06,.04); }); mk(0,'z',key(0)); const ok=mk('다 했어','okb',()=>{ if(!lock&&entry!=='') check(); }); ok.disabled=true; }
-addEventListener('keydown',e=>{ if(scr!=='play'||$('sheet').classList.contains('show')||R.opt.four) return; const b=/^\d$/.test(e.key)?qa('#pad button').find(b=>b.textContent===e.key):e.key==='Enter'?q1('#pad .okb'):e.key==='Backspace'?q1('#pad .er'):null; if(b){ e.preventDefault(); b.click(); } });
+  // 답의 자릿수만큼 누르면 바로 채점함(다 했어 단추 없음). 눌린 숫자가 잠깐 보인 뒤에 채점
+  const len=String(P.ans).length, key=n=>()=>{ if(lock||entry.length>=len) return; entry+=n; blip(520+n*30,.06,.04); drawEq(); er.disabled=false; if(entry.length===len){ lock=true; const now=P; setTimeout(()=>{ if(P===now&&scr==='play') check(); },200); } };
+  for(let n=1;n<10;n++) mk(n,'',key(n)); mk(0,'z',key(0)); const er=mk('지움','er',()=>{ if(lock) return; entry=''; drawEq(); er.disabled=true; blip(400,.06,.04); }); er.disabled=true; }
+addEventListener('keydown',e=>{ if(scr!=='play'||$('sheet').classList.contains('show')||R.opt.four) return; const b=/^\d$/.test(e.key)?qa('#pad button').find(b=>b.textContent===e.key):e.key==='Backspace'?q1('#pad .er'):null; if(b){ e.preventDefault(); b.click(); } });
 function check(btn){ stopShow();
   if(+entry===P.ans){ lock=true; drawEq('good'); if(!tries) R.first++; log(P,!tries); stars++; put('stars',stars); const k=$('pkid'); k.classList.remove('yay'); void k.offsetWidth; k.classList.add('yay'); [660,880].forEach((f,i)=>setTimeout(()=>blip(f,.16,.08),i*120)); say(any(['정답이에요! 잘했어요!','맞았어요!','우와, 정답이에요!'])); $('ptip').textContent='맞았어요!'; const now=P; setTimeout(()=>{ if(scr!=='play'||P!==now) return; if(++R.i<R.L.length) ask(); else finish(); },1700); return; }
   tries++; blip(220,.2,.06); drawEq('bad'); if(btn) btn.classList.add('no'); lock=true; const now=P;
-  setTimeout(()=>{ if(P!==now||scr!=='play') return; entry=''; lock=false; drawEq(); const o=q1('#pad .okb'); if(o) o.disabled=true; setSee(true); if(tries===1) { say('다시 세어 볼까요?'); } else showHow(); },520); }
+  setTimeout(()=>{ if(P!==now||scr!=='play') return; entry=''; lock=false; drawEq(); const o=q1('#pad .er'); if(o) o.disabled=true; setSee(true); if(tries===1) { say('다시 세어 볼까요?'); } else showHow(); },520); }
 function finish(){ hush(); const before=doneN(R.id); PROG[R.id]=(PROG[R.id]||0)+1; put('prog',PROG); const full=before<FULL&&doneN(R.id)===FULL, was=mission().done.every(Boolean), hit=misDone(R.id), all=!was&&mission().done.every(Boolean), gift=pending()>0;
   $('ptitle').textContent=full?'섬 하나를 다 풀었어!':R.first===ROUND?'다섯 문제 모두 한 번에!':'한 판을 다 풀었어!'; $('psub').textContent='별을 다섯 개 받았어요'; const L=OPS[R.op].isles, nx=L[R.i2=L.findIndex(x=>x[0]===R.id)+1];
   $('pnext').textContent=gift?'스티커 고르기':hit?'미션 보러 가기':full&&nx?'다음 섬으로':'한 판 더';
